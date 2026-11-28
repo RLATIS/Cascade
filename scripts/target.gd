@@ -57,7 +57,7 @@ func hit(addscore := true, dopart := true, dosound := true):
 		if addscore:
 			Globals.score += Globals.scorePerTarget
 		
-		if rng.randf() <= 0.0075: # 1 in 133.333
+		if rng.randf() <= 0.00909090909: # 1 in 110
 			isRainbow = true
 		else:
 			isRainbow = false
@@ -81,6 +81,9 @@ func hit(addscore := true, dopart := true, dosound := true):
 		cam.trauma += hitTrauma
 
 	shouldteleport = true
+
+	if Globals.score < 0:
+		Globals.score = Globals.score * -1
 
 func particlespawn():
 	var p : CPUParticles2D = particle.duplicate()

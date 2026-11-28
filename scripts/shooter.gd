@@ -70,11 +70,10 @@ func _physics_process(delta: float) -> void:
 			cooldowntimer = Globals.cooldownspeed
 			Globals.playsound('res://sounds/shoot.wav', rng.randf_range(0.7, 1.3))
 
-	if Input.is_action_pressed('shoot'):
-		if Globals.canshoot and cooldowntimer <= 0 and spamtimer <= 0:
-			spamtimer = 0.1
+	if Input.is_action_pressed('shoot'): # hold
+		if Globals.canshoot and cooldowntimer <= 0:
 			shoot()
-			cooldowntimer = Globals.cooldownspeed
+			cooldowntimer = Globals.cooldownspeed + 0.2 # slower
 			Globals.playsound('res://sounds/shoot.wav', rng.randf_range(0.7, 1.3))
 		
 func shoot() -> void:

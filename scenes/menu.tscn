@@ -106,8 +106,10 @@ offset_bottom = -3.0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("3_mhnvy")
 theme_override_font_sizes/font_size = 11
-text = "Programming: Me
-Music: (Will be me)
+text = "Programming: MC
+Music: MC
+Other things: MC
+
 SFX: Created on sfxr.me
 Shaders: 
 https://godotshaders.com

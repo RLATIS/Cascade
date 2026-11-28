@@ -2,7 +2,7 @@ extends Node2D
 
 # CHANGEABLE VARIABLES 
 
-var version := 0.73
+var version := 0.76
 var initclones := 7
 var initcooldownspeed = 0.7
 var initroundlength := 10.0
@@ -43,12 +43,14 @@ var upgradesinit := {
 	# OP everyone going for these
 	'Greed (+1x SPT for each $6 held)': { 'cost': 5, 'weight': 4.5 },
 	'Big Spender (x1.5 SPT for every 2 upgrades)': { 'cost': 5, 'weight': 4.5 },
+	'Snowball (x1.2 SPT for each round beaten)': { 'cost': 5, 'weight': 4.5 },
 	
 	# BUILD PAYOFFS
 	'Overheat (x5 Score if cooldown <= 0.4s)': { 'cost': 4, 'weight': 5 },
 	'Lonely (x7 Score if Targets <= 4)': { 'cost': 5, 'weight': 5 },
 	'Swarm (+1x SPT for each target)': { 'cost': 4, 'weight': 5 },
 	'Sniper (x7 Score if cooldown >= 1.0s)': { 'cost': 5, 'weight': 5},
+	'Long Game (x4 Score if round length >= 15.0s)': { 'cost': 4, 'weight': 4},
 
 	# OTHER
 	'Interest (Gain 15% of held money each round)': { 'cost': 5, 'weight': 4},
@@ -166,6 +168,10 @@ func updateStats():
 			if cooldownspeed >= 1.0:
 				scorePerTarget *= 7
 				
+		elif up.begins_with('Long Game'):
+			if roundlength >= 15.0:
+				scorePerTarget *= 4
+				
 		elif up.begins_with('Lonely'):
 			if targets <= 4:
 				scorePerTarget *= 7
@@ -182,6 +188,9 @@ func updateStats():
 		elif up.begins_with('Big Spender'):
 			scorePerTarget *= 1.5 * (len(ownedUpgrades) / 2)
 	
+		elif up.begins_with('Snowball'):
+			scorePerTarget *= pow(1.2, round - 1)
+
 	for up in ownedUpgrades: # once off
 		if up.begins_with("Coin Flip"):
 			var mult := 4.0 if rng.randf() < 0.5 else 0.5
@@ -204,7 +213,7 @@ func updateStats():
 
 	statsLabel.text = "Round length: {roundlength} secs\nTargets: {targets}\nShooting Cooldown: {cooldownspeed} secs\nScore Per Target: {spt}\nShop Tax: {t}% {tfrozen}\nUpgrades: {u}\nPress 'E' to exit shop.".format({
 		"roundlength": formatcommas(roundlength),
-		"targets": formatcommas(targets),
+		"targets": formatcommas(targets+1),
 		"cooldownspeed": cooldownspeed,
 		'spt': formatcommas(scorePerTarget),
 		't': str(snappedf((tax * 100.0) - 100.0, 0.01)),

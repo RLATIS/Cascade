@@ -75,7 +75,7 @@ func _on_medium_pressed() -> void:
 	updateall()
 
 func _on_hard_pressed() -> void:
-	$mqSLIDER.value = 22.5 # 1.75x
+	$mqSLIDER.value = 24.3 # 1.8x
 	$tiSLIDER.value = 76 # 15%
 	$itSLIDER.value = 4 # 5
 	

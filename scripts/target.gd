@@ -38,19 +38,24 @@ func spawn(clones):
 				var c = self.duplicate()
 				c.isMain = false
 				c.name = 'targetClone' + str(i)
-				c.rng.seed = rng.seed + i
+				c.rng.seed = rng.seed + (i * 5)
 				self.get_parent().add_child(c)
+				c.hit(false, false, false)
 		else:
 			print('no clones!!')
 			
-func hit():
-	#print(self.name, ' was hit')	
-	particlespawn()
+func hit(addscore := true, dopart := true, dosound := true):
+	#print(self.name, ' was hit')
+	
+	if dopart:
+		particlespawn()
 
 	if not isRainbow:
-		Globals.playsound('res://sounds/explosion.wav', rng.randf_range(0.7, 1.4), rng.randf_range(-3, -0.5))
+		if dosound:
+			Globals.playsound('res://sounds/explosion.wav', rng.randf_range(0.7, 1.4), rng.randf_range(-3, -0.5))
 		
-		Globals.score += Globals.scorePerTarget
+		if addscore:
+			Globals.score += Globals.scorePerTarget
 		
 		if rng.randf() <= 0.0075: # 1 in 133.333
 			isRainbow = true
@@ -59,17 +64,21 @@ func hit():
 			
 	else: # just hit a rainbow
 		isRainbow = false
-		Globals.playsound('res://sounds/explosion.wav', rng.randf_range(0.7, 1.4), rng.randf_range(-3.7, -3.0))
-		Globals.playsound('res://sounds/rainbow.wav', rng.randf_range(0.8, 1.2), rng.randf_range(-0.5, 0.25))
 		
-		Globals.score += Globals.scorePerTarget * 50
+		if dosound:
+			Globals.playsound('res://sounds/explosion.wav', rng.randf_range(0.7, 1.4), rng.randf_range(-3.7, -3.0))
+			Globals.playsound('res://sounds/rainbow.wav', rng.randf_range(0.8, 1.2), rng.randf_range(-0.5, 0.25))
+			
+		if addscore:
+			Globals.score += Globals.scorePerTarget * 35
 		
 	ui.updateLabels()
 		
 	TEXTURErainbow.visible = isRainbow
 	TEXTUREplain.visible = not isRainbow
 
-	cam.trauma += hitTrauma
+	if dosound:
+		cam.trauma += hitTrauma
 
 	shouldteleport = true
 

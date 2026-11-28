@@ -4,7 +4,7 @@ extends Node2D
 
 var audiotween : Tween
 
-@export var defaultvolume := -7.6
+@export var defaultvolume := -4.5
 
 var inshop := false
 
@@ -118,7 +118,6 @@ func restartround():
 
 	await get_tree().create_timer(fourbars).timeout
 	
-	
 
 # boring helper functions
 
@@ -126,10 +125,8 @@ func togglemute():
 	if audiotween and audiotween.is_valid():
 		audiotween.kill()
 		
-	if music.volume_db <= -79.0:
-		music.volume_db = defaultvolume
-	else:
-		music.volume_db = -80.0
+	music.pitch_scale = 1.0
+	music.stream_paused = not music.stream_paused
 	
 func setTrackVolume(INDEX: int, VOLUME: float) -> void:
 	var syncstream = music.stream as AudioStreamSynchronized
@@ -182,5 +179,6 @@ func restart(duration: float = 0.5) -> void:
 		.set_ease(Tween.EASE_OUT)
 
 func _on_loop_timeout() -> void:
-	$music.stop()
-	$music.play()
+	if not music.stream_paused:
+		$music.stop()
+		$music.play()

@@ -9,6 +9,7 @@ extends CanvasLayer
 @export var cam : Camera2D
 @export var path : Line2D
 @export var bginthisscene : CanvasLayer
+@export var music : Node2D
 
 @onready var timerBar : ProgressBar = $timer
 @onready var roundLabel : Label = $roundLabel
@@ -120,6 +121,8 @@ func _process(delta: float) -> void:
 			
 			Globals.entershop()
 		else: # lose :(
+			music.tapestop(3.0)
+			
 			Globals.playsound('res://sounds/shop.wav', randf_range(0.4, 0.43), 3.0)
 	
 			Globals.canshoot = false
@@ -271,6 +274,8 @@ func _on_quit_pressed() -> void:
 	Globals.money = 0
 	Globals.scorePerTarget = 0
 	Globals.ownedUpgrades.clear()
+	
+	music.tapestop(1.5)
 	
 	$roundLabel.visible = false
 	

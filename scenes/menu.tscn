@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cjnxsyfpslufq"]
+[gd_scene load_steps=18 format=3 uid="uid://cjnxsyfpslufq"]
 
 [ext_resource type="PackedScene" uid="uid://bb4vriqs8koif" path="res://scenes/effects.tscn" id="1_con2f"]
 [ext_resource type="PackedScene" uid="uid://e3lkvta0rwwl" path="res://scenes/bg.tscn" id="1_yqeox"]
@@ -9,6 +9,12 @@
 [ext_resource type="Script" uid="uid://boulo28mwkp2s" path="res://scripts/playmenu.gd" id="6_g3eks"]
 [ext_resource type="StyleBox" uid="uid://bnapb8o0hwfyo" path="res://scenes/styleboxoutline.tres" id="6_i6lef"]
 [ext_resource type="Script" uid="uid://c7eash3p64cpr" path="res://scripts/jackpotfinder.gd" id="7_v86rl"]
+[ext_resource type="Script" uid="uid://b8sjnr7ejdm0p" path="res://scripts/menumusic.gd" id="10_g6gyw"]
+[ext_resource type="AudioStream" uid="uid://lhm5xgjvfsx1" path="res://music/bass.wav" id="11_3dmrc"]
+[ext_resource type="AudioStream" uid="uid://17omsk1n14ms" path="res://music/chords.wav" id="12_81l6r"]
+[ext_resource type="AudioStream" uid="uid://vl3p84t4jbmk" path="res://music/kickride.wav" id="13_rsfmq"]
+[ext_resource type="AudioStream" uid="uid://b3na31qyde6xj" path="res://music/snare.wav" id="14_oi1it"]
+[ext_resource type="AudioStream" uid="uid://c5x3smx6icii2" path="res://music/hat.wav" id="17_lnf0i"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ytvr"]
 content_margin_left = 0.0
@@ -21,6 +27,19 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 corner_detail = 5
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ffqrc"]
+stream_count = 5
+stream_0/stream = ExtResource("11_3dmrc")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("13_rsfmq")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("14_oi1it")
+stream_2/volume = 0.0
+stream_3/stream = ExtResource("17_lnf0i")
+stream_3/volume = 0.0
+stream_4/stream = ExtResource("12_81l6r")
+stream_4/volume = 0.0
 
 [node name="menu" type="Node2D"]
 
@@ -456,6 +475,20 @@ script = ExtResource("7_v86rl")
 find1 = "Interest"
 find2 = "Jackpot"
 
+[node name="menumusic" type="Node2D" parent="."]
+script = ExtResource("10_g6gyw")
+
+[node name="music" type="AudioStreamPlayer" parent="menumusic"]
+stream = SubResource("AudioStreamSynchronized_ffqrc")
+
+[node name="loop" type="Timer" parent="menumusic"]
+wait_time = 65.04
+autostart = true
+
+[node name="8bars" type="Timer" parent="menumusic"]
+wait_time = 16.26
+autostart = true
+
 [connection signal="mouse_entered" from="title/credittext" to="uimenu1" method="credshow"]
 [connection signal="mouse_exited" from="title/credittext" to="uimenu1" method="credhide"]
 [connection signal="pressed" from="uimenu1/play" to="uimenu1" method="_on_button_pressed"]
@@ -468,3 +501,5 @@ find2 = "Jackpot"
 [connection signal="value_changed" from="playmenu/mqSLIDER" to="playmenu" method="_on_mq_slider_value_changed"]
 [connection signal="value_changed" from="playmenu/tiSLIDER" to="playmenu" method="_on_ti_slider_value_changed"]
 [connection signal="value_changed" from="playmenu/itSLIDER" to="playmenu" method="_on_it_slider_value_changed"]
+[connection signal="timeout" from="menumusic/loop" to="menumusic" method="_on_loop_timeout"]
+[connection signal="timeout" from="menumusic/8bars" to="menumusic" method="_on_bars_timeout"]

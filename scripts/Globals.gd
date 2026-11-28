@@ -2,7 +2,7 @@ extends Node2D
 
 # CHANGEABLE VARIABLES 
 
-var version := 0.7
+var version := 0.73
 var initclones := 7
 var initcooldownspeed = 0.7
 var initroundlength := 10.0
@@ -204,7 +204,7 @@ func updateStats():
 
 	statsLabel.text = "Round length: {roundlength} secs\nTargets: {targets}\nShooting Cooldown: {cooldownspeed} secs\nScore Per Target: {spt}\nShop Tax: {t}% {tfrozen}\nUpgrades: {u}\nPress 'E' to exit shop.".format({
 		"roundlength": formatcommas(roundlength),
-		"targets": formatcommas(targets+1),
+		"targets": formatcommas(targets),
 		"cooldownspeed": cooldownspeed,
 		'spt': formatcommas(scorePerTarget),
 		't': str(snappedf((tax * 100.0) - 100.0, 0.01)),

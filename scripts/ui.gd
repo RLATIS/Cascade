@@ -232,6 +232,8 @@ func restartround():
 	roundLabel.visible = false
 	roundLabel.modulate = Color.WHITE
 	
+	Globals.restartr()
+	
 	exiting = false
 	beatenquotatrigger = false
 
@@ -248,7 +250,6 @@ func waitfornobullets() -> void:
 			break
 			
 		await get_tree().process_frame
-
 
 func _on_quit_pressed() -> void:
 	LEAVINGGAME = true

@@ -12,6 +12,8 @@ extends Node2D
 
 var hasCheapskate := false
 
+# 6652962 : rainbow ball
+
 func _ready():
 	if calc:
 		var found2and1 := false

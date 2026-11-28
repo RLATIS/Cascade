@@ -1,0 +1,186 @@
+extends Node2D
+
+@onready var music : AudioStreamPlayer = $music
+
+var audiotween : Tween
+
+@export var defaultvolume := -7.6
+
+var inshop := false
+
+var shopCycle := 0
+var shopRunning := false
+
+@export var fourbars := 8.13 # 8.13s = 4 bars
+
+@onready var looptimer : Timer = $loop
+
+# 0 - bass
+# 1 - chords
+# 2 - kick+ride
+# 3 - snare
+# 4 - lead
+# 5 - arp
+# 6 - hat
+
+func _ready() -> void:
+	music.volume_db = -100.0
+
+	music.play()
+	tapestop(0.01)
+	
+	await get_tree().create_timer(0.01).timeout
+	
+	music.volume_db = defaultvolume
+	restart(1.0)
+	
+	if randf() <= 0.5:
+		setTrackVolume(4, 0.0)
+	else:
+		setTrackVolume(4, -80.0)
+	
+	await get_tree().create_timer(fourbars*2).timeout
+	setTrackVolume(4, -80.0) # lead
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed('mute'):
+		togglemute()
+
+func shop():
+	if shopRunning:
+		return
+
+	shopRunning = true
+	inshop = true
+	
+	if shopCycle % 2 != 0:
+		# odd
+		setall(-80.0, [1, 5])
+	else:
+		# even
+		setall(-80.0, [1, 5])
+
+	var sc2 = shopCycle
+
+	while inshop:
+		var patterns = [
+			[1, 2, 6, 5],
+			[1, 2],
+			[1, 5],
+			[0, 2, 3]
+		]
+		
+		var active = patterns[sc2 % patterns.size()]
+		sc2 += 1
+
+		var position = fmod(music.get_playback_position(), fourbars)
+		var waittime = fourbars - position
+
+		if waittime < 0.05:
+			waittime = fourbars
+
+		await get_tree().create_timer(waittime).timeout
+
+		if not inshop:
+			break
+
+		setall(-80.0, active)
+
+		for track in active:
+			setTrackVolume(track, 0.0)
+
+		await get_tree().create_timer(fourbars).timeout
+
+	shopRunning = false
+	shopCycle += 1
+	
+func restartround():
+	if shopCycle == 0:
+		return
+		
+	inshop = false
+	setall(0.0, [4, 5])
+	setTrackVolume(5, -80.0)
+	
+	print('Shop Cycle: ', str(shopCycle))
+		
+	if shopCycle % 2 != 0:
+		# shopCycle is odd
+		setTrackVolume(4, -80.0) # melody
+	else:
+		# shopCycle is even
+		if randf() <= 0.75: # bit of chance not to play so not boooring
+			setTrackVolume(4, 0.0) # melody
+
+	if shopCycle % 3 == 0:
+		# divisible by 3
+		setTrackVolume(5, 0.0) # arp
+
+	await get_tree().create_timer(fourbars).timeout
+	
+	
+
+# boring helper functions
+
+func togglemute():
+	if audiotween and audiotween.is_valid():
+		audiotween.kill()
+		
+	if music.volume_db <= -79.0:
+		music.volume_db = defaultvolume
+	else:
+		music.volume_db = -80.0
+	
+func setTrackVolume(INDEX: int, VOLUME: float) -> void:
+	var syncstream = music.stream as AudioStreamSynchronized
+	if syncstream:
+		syncstream.set_sync_stream_volume(INDEX, VOLUME)
+		
+func setall(VOLUME: float, dont := [], duration := 0.5) -> void:
+	var syncstream = music.stream as AudioStreamSynchronized
+	if syncstream:
+		for i in range(syncstream.get_stream_count()):
+			if i in dont:
+				continue
+
+			var tween = create_tween()
+			tween.tween_method(
+				func(value: float): syncstream.set_sync_stream_volume(i, value),
+				syncstream.get_sync_stream_volume(i),
+				VOLUME,
+				duration
+			).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			
+func tapestop(duration: float = .75) -> void:
+	if audiotween and audiotween.is_valid():
+		audiotween.kill()
+		
+	audiotween = create_tween().set_parallel(true)
+	
+	audiotween.tween_property(music, "pitch_scale", 0.001, duration)\
+		.set_trans(Tween.TRANS_QUAD)\
+		.set_ease(Tween.EASE_IN)
+		
+	audiotween.tween_property(music, "volume_db", -80.0, duration * 3)\
+		.set_trans(Tween.TRANS_QUAD)\
+		.set_ease(Tween.EASE_IN)
+	
+	audiotween.chain().tween_callback(func(): music.stream_paused = true)
+
+func restart(duration: float = 0.5) -> void:
+	if audiotween and audiotween.is_valid():
+		audiotween.kill()
+		
+	music.stream_paused = false
+	audiotween = create_tween().set_parallel(true)
+	audiotween.tween_property(music, "pitch_scale", 1.0, duration)\
+		.set_trans(Tween.TRANS_QUAD)\
+		.set_ease(Tween.EASE_OUT)
+		
+	audiotween.tween_property(music, "volume_db", defaultvolume, duration)\
+		.set_trans(Tween.TRANS_QUAD)\
+		.set_ease(Tween.EASE_OUT)
+
+func _on_loop_timeout() -> void:
+	$music.stop()
+	$music.play()

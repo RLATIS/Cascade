@@ -19,7 +19,7 @@ var upgradesinit := {
 	'Longer round length (+0.66s)': { 'cost': 3, 'weight': 25 },
 	'Rush (-0.66s round)': { 'cost': -5, 'weight': 6 },
 	
-	'Overtime (+2.0s round, +10% cooldown)': { 'cost': 5, 'weight': 12 },
+	'Overtime (+2.0s round, +10% cooldown)': { 'cost': 5, 'weight': 10 },
 	
 	'Trigger Finger (-25% cooldown, -2 Targets)': { 'cost': 5, 'weight': 8 }, 
 	'Heavy (x3 Score, +25% cooldown)': { 'cost': 5, 'weight': 6 },
@@ -36,7 +36,7 @@ var upgradesinit := {
 	'x5 Score Per Target': { 'cost': 6, 'weight': 3},
 	
 	'+10 Score Per Target': { 'cost': 6, 'weight': 2.7},
-	'+3 Score Per Target': { 'cost': 3, 'weight': 8.7},
+	'+3 Score Per Target': { 'cost': 3, 'weight': 7.01},
 	
 	'Coin Flip (x4 or ÷2 Score Per Target)': { 'cost': 4, 'weight': 6 },
 	
@@ -51,7 +51,7 @@ var upgradesinit := {
 	'Sniper (x7 Score if cooldown >= 1.0s)': { 'cost': 5, 'weight': 5},
 
 	# OTHER
-	'Interest (Gain 15% of held money each round)': { 'cost': 5, 'weight': 3},
+	'Interest (Gain 15% of held money each round)': { 'cost': 5, 'weight': 4},
 
 	# FREE MONEY
 	'Free Money! (+$15)': { 'cost': 0, 'weight': 3 },
@@ -70,6 +70,7 @@ var canshoot := false
 var cooldownspeed := 0.5
 var ownedUpgrades := []
 var statsLabel : Label
+var musicManager : Node2D
 var tax := 1.0 # in percent
 var upgrades := {}
 var scorePerTarget := 1.0
@@ -212,6 +213,8 @@ func updateStats():
 	})
 
 func entershop(): # called upon enter shop
+	musicManager.shop()
+	
 	for up in ownedUpgrades:
 		if up.to_lower().begins_with('interest'):
 			print('adding $', money * 0.15)
@@ -237,6 +240,9 @@ func calcTax():
 	else:
 		print('not incrementing tax!!!')
 
+func restartr():
+	musicManager.restartround()
+
 func formatcommas(number: float, decimals: int = 2) -> String:
 	var snapped: float = snappedf(number, pow(10, -decimals))
 	var formatted: String = ("%.*f" % [decimals, snapped])
@@ -259,6 +265,7 @@ func formatcommas(number: float, decimals: int = 2) -> String:
 		return result + "." + parts[1]
 		
 	return result
+	
 func playsound(path: String, pitch: float = 1.0, volume: float = 0.0):
 	var parent = get_parent()
 	if not parent:
@@ -301,6 +308,7 @@ func newgame() -> void:
 	print(psicons)
 			
 	statsLabel = get_tree().current_scene.find_child("statsLabel", true, false)
+	musicManager = get_tree().current_scene.find_child("musicmanager", true, false)
 
 	ui = get_tree().current_scene.find_child("ui", true, false)
 

@@ -2,7 +2,7 @@ extends Node2D
 
 # CHANGEABLE VARIABLES 
 
-var version := 0.76
+var version := 0.8
 var initclones := 7
 var initcooldownspeed = 0.7
 var initroundlength := 10.0
@@ -13,10 +13,13 @@ var quotamultiply := 1.5
 # Name: {cost, rarity}
 # Lower weight makes it rarer
 var upgradesinit := {
-	# TIME BASED THINGS
+	# BORING ORIGINALS
 	'Shorter shooting cooldown (-10%)': { 'cost': 2, 'weight': 35 },
+	'Longer round length (+0.66s)': { 'cost': 3, 'weight': 32 },
+	'+1 Target': { 'cost': 3, 'weight': 47 },
+
+	# TIME BASED THINGS
 	
-	'Longer round length (+0.66s)': { 'cost': 3, 'weight': 25 },
 	'Rush (-0.66s round)': { 'cost': -5, 'weight': 6 },
 	
 	'Overtime (+2.0s round, +10% cooldown)': { 'cost': 5, 'weight': 10 },
@@ -25,10 +28,11 @@ var upgradesinit := {
 	'Heavy (x3 Score, +25% cooldown)': { 'cost': 5, 'weight': 6 },
 
 	# TARGETS
-	'+1 Target': { 'cost': 3, 'weight': 43 },
 	'+2 Targets': { 'cost': 5, 'weight': 15 },
 	'+3 Targets': { 'cost': 4, 'weight': 2 },
 	'-1 Target': { 'cost': -4, 'weight': 9 },
+	
+	'Overstock (+4 Targets, -1.5s round length)': { 'cost': 4, 'weight': 3.7 },
 	'Traffic (+3 Targets, +15% shooting cooldown)': { 'cost': 4, 'weight': 5 }, 
 	
 	# MULTIPLIERS
@@ -38,19 +42,22 @@ var upgradesinit := {
 	'+10 Score Per Target': { 'cost': 6, 'weight': 2.7},
 	'+3 Score Per Target': { 'cost': 3, 'weight': 7.01},
 	
-	'Coin Flip (x4 or ÷2 Score Per Target)': { 'cost': 4, 'weight': 6 },
+	'Coin Flip (x4 or ÷2 Score Per Target)': { 'cost': 4, 'weight': 6.4 },
 	
 	# OP everyone going for these
-	'Greed (+1x SPT for each $6 held)': { 'cost': 5, 'weight': 4.5 },
-	'Big Spender (x1.5 SPT for every 2 upgrades)': { 'cost': 5, 'weight': 4.5 },
-	'Snowball (x1.2 SPT for each round beaten)': { 'cost': 5, 'weight': 4.5 },
+	'Greed (+1x SPT for each $6 held)': { 'cost': 5, 'weight': 3.5 },
+	'Big Spender (x1.5 SPT for every 2 upgrades)': { 'cost': 5, 'weight': 3.5 },
+	'Snowball (x1.2 SPT for each round beaten)': { 'cost': 5, 'weight': 3.5 },
+	
+	# idrk
+	'Frenzy (x3 Score, -25% cooldown, -1.5s round length)': { 'cost': 4, 'weight': 1 },
 	
 	# BUILD PAYOFFS
-	'Overheat (x5 Score if cooldown <= 0.4s)': { 'cost': 4, 'weight': 5 },
-	'Lonely (x7 Score if Targets <= 4)': { 'cost': 5, 'weight': 5 },
-	'Swarm (+1x SPT for each target)': { 'cost': 4, 'weight': 5 },
-	'Sniper (x7 Score if cooldown >= 1.0s)': { 'cost': 5, 'weight': 5},
-	'Long Game (x4 Score if round length >= 15.0s)': { 'cost': 4, 'weight': 4},
+	'Overheat (x5 Score if cooldown <= 0.4s)': { 'cost': 4, 'weight': 6 },
+	'Lonely (x7 Score if Targets <= 4)': { 'cost': 5, 'weight': 6 },
+	'Swarm (+1x SPT for each target)': { 'cost': 4, 'weight': 6 },
+	'Sniper (x6.5 Score if cooldown >= 1.0s)': { 'cost': 5, 'weight': 6},
+	'Long Game (x4 Score if round length >= 15.0s)': { 'cost': 4, 'weight': 6},
 
 	# OTHER
 	'Interest (Gain 15% of held money each round)': { 'cost': 5, 'weight': 4},
@@ -67,7 +74,7 @@ var upgradesinit := {
 var roundlength := 10.0
 var targets := 15
 var score := 0.0
-var money := 0
+var money := 0.0
 var canshoot := false
 var cooldownspeed := 0.5
 var ownedUpgrades := []
@@ -83,6 +90,7 @@ var ui : CanvasLayer
 var seed := 1
 var rng = RandomNumberGenerator.new()
 var lastseed := 999999999999
+var amUpgrades := 0
 
 var onController := false:
 	set(value):
@@ -142,6 +150,10 @@ func updateStats():
 			cooldownspeed *= 0.8
 			targets -= 2
 			
+		elif up.begins_with('Overstock'):
+			targets += 4
+			roundlength -= 1.5
+			
 		elif up.begins_with('Free Money! (+$') or up.begins_with('Jackpot! (+$'):
 			money += up.to_int()
 			
@@ -166,7 +178,12 @@ func updateStats():
 				scorePerTarget *= 5
 		elif up.begins_with('Sniper'):
 			if cooldownspeed >= 1.0:
-				scorePerTarget *= 7
+				scorePerTarget *= 6.5
+				
+		elif up.begins_with('Frenzy'):
+			scorePerTarget *= 3
+			cooldownspeed *= 0.25
+			roundlength -= 1.5
 				
 		elif up.begins_with('Long Game'):
 			if roundlength >= 15.0:
@@ -218,7 +235,7 @@ func updateStats():
 		'spt': formatcommas(scorePerTarget),
 		't': str(snappedf((tax * 100.0) - 100.0, 0.01)),
 		'tfrozen': (' (Frozen!)' if 'Cheapskate (Freeze shop tax)' in ownedUpgrades else ''),
-		'u': len(ownedUpgrades)
+		'u': amUpgrades
 	})
 
 func entershop(): # called upon enter shop
@@ -306,7 +323,7 @@ func newgame() -> void:
 
 	quota = 3.0
 	round = 1
-	money = 0
+	money = 0.0
 	scorePerTarget = 0
 	baseSPT = 0
 	ownedUpgrades.clear()

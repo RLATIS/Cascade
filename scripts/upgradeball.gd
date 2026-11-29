@@ -81,6 +81,8 @@ func hit():
 		Globals.ownedUpgrades.append(upgrade)
 		Globals.money -= cost
 		
+		Globals.amUpgrades += 1
+		
 		Globals.playsound('res://sounds/upgrade.wav', rng.randf_range(0.9, 1.1), rng.randf_range(-0.5, 0.0))
 		
 		Globals.updateStats()

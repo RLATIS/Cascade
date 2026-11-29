@@ -29,10 +29,10 @@ func _ready() -> void:
 	music.play()
 	tapestop(0.01)
 	
-	await get_tree().create_timer(0.01).timeout
+	await get_tree().create_timer(3.63).timeout
 	
 	music.volume_db = defaultvolume
-	restart(1.0)
+	restart(1.33)
 	
 	if randf() <= 0.5:
 		setTrackVolume(4, 0.0)
@@ -61,13 +61,14 @@ func shop():
 		setall(-80.0, [1, 5])
 
 	var sc2 = shopCycle
+	shopCycle += 1
 
 	while inshop:
 		var patterns = [
-			[1, 2, 6, 5],
-			[1, 2],
+			[1, 2, 5],
+			[1, 2, 4],
 			[1, 5],
-			[0, 2, 3]
+			[0, 2, 3, 4]
 		]
 		
 		var active = patterns[sc2 % patterns.size()]
@@ -92,7 +93,6 @@ func shop():
 		await get_tree().create_timer(fourbars).timeout
 
 	shopRunning = false
-	shopCycle += 1
 	
 func restartround():
 	if shopCycle == 0:
@@ -101,12 +101,16 @@ func restartround():
 	inshop = false
 	setall(0.0, [4, 5])
 	setTrackVolume(5, -80.0)
+	setTrackVolume(6, 0.0) # hats
 	
 	print('Shop Cycle: ', str(shopCycle))
 		
 	if shopCycle % 2 != 0:
 		# shopCycle is odd
 		setTrackVolume(4, -80.0) # melody
+			
+		if randf() <= 0.5:
+			setTrackVolume(6, -80.0) # hats
 	else:
 		# shopCycle is even
 		if randf() <= 0.75: # bit of chance not to play so not boooring
@@ -115,9 +119,14 @@ func restartround():
 	if shopCycle % 3 == 0:
 		# divisible by 3
 		setTrackVolume(5, 0.0) # arp
+		
+	if shopCycle % 4 == 0:
+		setTrackVolume(0, -80.0) # bass
+
 
 	await get_tree().create_timer(fourbars).timeout
-	
+
+
 
 # boring helper functions
 
@@ -170,13 +179,13 @@ func restart(duration: float = 0.5) -> void:
 		
 	music.stream_paused = false
 	audiotween = create_tween().set_parallel(true)
-	audiotween.tween_property(music, "pitch_scale", 1.0, duration)\
-		.set_trans(Tween.TRANS_QUAD)\
-		.set_ease(Tween.EASE_OUT)
+	audiotween.tween_property(music, "pitch_scale", 1.0, duration)#\
+		#.set_trans(Tween.TRANS_QUAD)\
+		#.set_ease(Tween.EASE_OUT)
 		
-	audiotween.tween_property(music, "volume_db", defaultvolume, duration)\
-		.set_trans(Tween.TRANS_QUAD)\
-		.set_ease(Tween.EASE_OUT)
+	audiotween.tween_property(music, "volume_db", defaultvolume, duration)#\
+		#.set_trans(Tween.TRANS_QUAD)\
+		#.set_ease(Tween.EASE_OUT)
 
 func _on_loop_timeout() -> void:
 	if not music.stream_paused:

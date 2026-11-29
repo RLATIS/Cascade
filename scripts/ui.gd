@@ -54,6 +54,9 @@ func updateLabels(eq:=false):
 	Globals.updateStats()
 
 func _process(delta: float) -> void:
+	if Globals.money < 0:
+		Globals.money *= -1
+	
 	if timerBar.value > 0 and not LEAVINGGAME:
 		timerBar.value -= (100.0 / Globals.roundlength) * delta
 		

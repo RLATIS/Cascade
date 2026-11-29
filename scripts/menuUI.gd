@@ -5,6 +5,7 @@ extends CanvasLayer
 @export var creditpanel : Panel
 @export var credittext : Label
 @export var lastseed : Label
+@export var music : Node2D
 
 var usingcontroller := false
 var credittween: Tween
@@ -140,7 +141,8 @@ func credhide() -> void:
 
 func _on_begin_pressed() -> void:
 	fadeouteverything(get_tree().current_scene, true)
+	music.tapestop()
 	
-	await get_tree().create_timer(0.7).timeout
+	await get_tree().create_timer(0.8).timeout
 
 	begin()

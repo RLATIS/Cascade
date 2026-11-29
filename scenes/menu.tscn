@@ -121,13 +121,14 @@ Font:
 fontspace.com
 (Pixelated Elegance)"
 
-[node name="uimenu1" type="CanvasLayer" parent="." node_paths=PackedStringArray("bginthisscene", "playmenu", "creditpanel", "credittext", "lastseed")]
+[node name="uimenu1" type="CanvasLayer" parent="." node_paths=PackedStringArray("bginthisscene", "playmenu", "creditpanel", "credittext", "lastseed", "music")]
 script = ExtResource("3_4ytvr")
 bginthisscene = NodePath("../bg")
 playmenu = NodePath("../playmenu")
 creditpanel = NodePath("../title/creditpanel")
 credittext = NodePath("../title/credittext")
 lastseed = NodePath("../playmenu/lastseed")
+music = NodePath("../menumusic")
 
 [node name="play" type="Button" parent="uimenu1"]
 anchors_preset = 8

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cjnxsyfpslufq"]
+[gd_scene load_steps=19 format=3 uid="uid://cjnxsyfpslufq"]
 
 [ext_resource type="PackedScene" uid="uid://bb4vriqs8koif" path="res://scenes/effects.tscn" id="1_con2f"]
 [ext_resource type="PackedScene" uid="uid://e3lkvta0rwwl" path="res://scenes/bg.tscn" id="1_yqeox"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://boulo28mwkp2s" path="res://scripts/playmenu.gd" id="6_g3eks"]
 [ext_resource type="StyleBox" uid="uid://bnapb8o0hwfyo" path="res://scenes/styleboxoutline.tres" id="6_i6lef"]
 [ext_resource type="Script" uid="uid://c7eash3p64cpr" path="res://scripts/jackpotfinder.gd" id="7_v86rl"]
+[ext_resource type="Script" uid="uid://otsknugv8xwc" path="res://scripts/seedcopy.gd" id="9_mxgkd"]
 [ext_resource type="Script" uid="uid://b8sjnr7ejdm0p" path="res://scripts/menumusic.gd" id="10_g6gyw"]
 [ext_resource type="AudioStream" uid="uid://lhm5xgjvfsx1" path="res://music/bass.wav" id="11_3dmrc"]
 [ext_resource type="AudioStream" uid="uid://17omsk1n14ms" path="res://music/chords.wav" id="12_81l6r"]
@@ -472,6 +473,7 @@ theme_override_font_sizes/font_size = 12
 text = "Last Seed: _______"
 horizontal_alignment = 2
 vertical_alignment = 2
+script = ExtResource("9_mxgkd")
 
 [node name="seedcracker" type="Node2D" parent="."]
 script = ExtResource("7_v86rl")
@@ -480,6 +482,7 @@ find2 = "Jackpot"
 
 [node name="menumusic" type="Node2D" parent="."]
 script = ExtResource("10_g6gyw")
+defaultvolume = 0.0
 
 [node name="music" type="AudioStreamPlayer" parent="menumusic"]
 stream = SubResource("AudioStreamSynchronized_ffqrc")

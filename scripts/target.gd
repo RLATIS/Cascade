@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+# 2376711
+
 @export var hitTrauma := 0.1
 
 @export var leftmost : int
@@ -28,6 +30,8 @@ func _ready() -> void:
 		
 		await get_tree().process_frame
 		position = Vector2(10000,10000)
+		
+	print(rng.seed)
 	
 func spawn(clones):
 	if isMain:
@@ -38,7 +42,7 @@ func spawn(clones):
 				var c = self.duplicate()
 				c.isMain = false
 				c.name = 'targetClone' + str(i)
-				c.rng.seed = rng.seed + (i * 5)
+				c.rng.seed = rng.seed + (i * 17) * rng.randi_range(6, 10)
 				self.get_parent().add_child(c)
 				c.hit(false, false, false)
 		else:

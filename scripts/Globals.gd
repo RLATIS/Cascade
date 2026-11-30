@@ -2,7 +2,7 @@ extends Node2D
 
 # CHANGEABLE VARIABLES 
 
-var version := 0.8
+var version := 0.82
 var initclones := 7
 var initcooldownspeed = 0.7
 var initroundlength := 10.0
@@ -26,21 +26,22 @@ var upgradesinit := {
 	
 	'Trigger Finger (-25% cooldown, -2 Targets)': { 'cost': 5, 'weight': 8 }, 
 	'Heavy (x3 Score, +25% cooldown)': { 'cost': 5, 'weight': 6 },
-
+	
 	# TARGETS
 	'+2 Targets': { 'cost': 5, 'weight': 15 },
 	'+3 Targets': { 'cost': 4, 'weight': 2 },
 	'-1 Target': { 'cost': -4, 'weight': 9 },
+	'Deliberate (+70% cooldown, +5 Targets)': { 'cost': 3, 'weight': 3 },
 	
 	'Overstock (+4 Targets, -1.5s round length)': { 'cost': 4, 'weight': 3.7 },
 	'Traffic (+3 Targets, +15% shooting cooldown)': { 'cost': 4, 'weight': 5 }, 
 	
 	# MULTIPLIERS
-	'x2 Score Per Target': { 'cost': 5, 'weight': 6},
-	'x5 Score Per Target': { 'cost': 6, 'weight': 3},
+	'x2 Score Per Target': { 'cost': 5, 'weight': 5},
+	'x5 Score Per Target': { 'cost': 6, 'weight': 2.7},
 	
-	'+10 Score Per Target': { 'cost': 6, 'weight': 2.7},
-	'+3 Score Per Target': { 'cost': 3, 'weight': 7.01},
+	'+10 Score Per Target': { 'cost': 6, 'weight': 3.1},
+	'+3 Score Per Target': { 'cost': 3, 'weight': 6.5},
 	
 	'Coin Flip (x4 or ÷2 Score Per Target)': { 'cost': 4, 'weight': 6.4 },
 	
@@ -57,16 +58,16 @@ var upgradesinit := {
 	'Lonely (x7 Score if Targets <= 4)': { 'cost': 5, 'weight': 6 },
 	'Swarm (+1x SPT for each target)': { 'cost': 4, 'weight': 6 },
 	'Sniper (x6.5 Score if cooldown >= 1.0s)': { 'cost': 5, 'weight': 6},
-	'Long Game (x4 Score if round length >= 15.0s)': { 'cost': 4, 'weight': 6},
+	'Long Game (x6 Score if round length >= 15.0s)': { 'cost': 4, 'weight': 6},
 
-	# OTHER
-	'Interest (Gain 15% of held money each round)': { 'cost': 5, 'weight': 4},
+	'Hourglass (x8 Score, -50% round length)': { 'cost': 6, 'weight': 5},
 
 	# FREE MONEY
 	'Free Money! (+$15)': { 'cost': 0, 'weight': 3 },
 	'Jackpot! (+$50)': { 'cost': 0, 'weight': 1 },
 	
-	'Cheapskate (Freeze shop tax)': { 'cost': 3, 'weight': 3 }
+	'Interest (Gain 15% of held money each round)': { 'cost': 5, 'weight': 4},
+	'Cheapskate (Freeze shop tax)': { 'cost': 3, 'weight': 5 }
 }
 
 # END CHANGEABLE VARIABLES
@@ -137,6 +138,10 @@ func updateStats():
 		elif up == 'Shorter shooting cooldown (-10%)':
 			cooldownspeed *= 0.9
 			
+		elif up.begins_with('Deliberate'):
+			cooldownspeed *= 1.70
+			targets += 5
+			
 		elif up == 'Longer round length (+0.66s)':
 			roundlength += 0.66
 		elif up == 'Rush (-0.66s round)':
@@ -187,7 +192,7 @@ func updateStats():
 				
 		elif up.begins_with('Long Game'):
 			if roundlength >= 15.0:
-				scorePerTarget *= 4
+				scorePerTarget *= 6
 				
 		elif up.begins_with('Lonely'):
 			if targets <= 4:
@@ -207,7 +212,11 @@ func updateStats():
 	
 		elif up.begins_with('Snowball'):
 			scorePerTarget *= pow(1.2, round - 1)
-
+			
+		elif up.begins_with('Hourglass'):
+			scorePerTarget *= 8
+			roundlength *= 0.5
+			
 	for up in ownedUpgrades: # once off
 		if up.begins_with("Coin Flip"):
 			var mult := 4.0 if rng.randf() < 0.5 else 0.5

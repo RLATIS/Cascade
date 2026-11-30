@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://bwy770u2xxemf"]
+[gd_scene load_steps=46 format=3 uid="uid://bwy770u2xxemf"]
 
 [ext_resource type="Script" uid="uid://cyquit5jkh1s5" path="res://scripts/Globals.gd" id="1_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bb4vriqs8koif" path="res://scenes/effects.tscn" id="2_eb6dy"]
@@ -19,6 +19,7 @@
 [ext_resource type="StyleBox" uid="uid://bnapb8o0hwfyo" path="res://scenes/styleboxoutline.tres" id="15_muem4"]
 [ext_resource type="Script" uid="uid://dnkvfgx3jm2lh" path="res://scripts/movearound.gd" id="16_jbj1t"]
 [ext_resource type="Script" uid="uid://bwjw4wl5moxu2" path="res://scripts/musicmanager.gd" id="19_2wyq8"]
+[ext_resource type="Script" uid="uid://otsknugv8xwc" path="res://scripts/seedcopy.gd" id="19_vxglm"]
 [ext_resource type="AudioStream" uid="uid://lhm5xgjvfsx1" path="res://music/bass.wav" id="20_vxglm"]
 [ext_resource type="AudioStream" uid="uid://17omsk1n14ms" path="res://music/chords.wav" id="21_2f3dj"]
 [ext_resource type="AudioStream" uid="uid://vl3p84t4jbmk" path="res://music/kickride.wav" id="22_2wyq8"]
@@ -409,7 +410,6 @@ vertical_alignment = 1
 
 [node name="pausemenu" type="CanvasLayer" parent="."]
 process_mode = 3
-visible = false
 script = ExtResource("14_a8y0u")
 
 [node name="menuRoot" type="Control" parent="pausemenu"]
@@ -528,12 +528,14 @@ grow_vertical = 0
 mouse_filter = 0
 theme_override_fonts/font = ExtResource("9_85g3d")
 theme_override_font_sizes/font_size = 12
-text = "Seed: _______"
+text = "Seed: 0000000"
 horizontal_alignment = 2
 vertical_alignment = 2
+script = ExtResource("19_vxglm")
 
 [node name="musicmanager" type="Node2D" parent="."]
 script = ExtResource("19_2wyq8")
+defaultvolume = -2.0
 
 [node name="music" type="AudioStreamPlayer" parent="musicmanager"]
 stream = SubResource("AudioStreamSynchronized_dgi5k")

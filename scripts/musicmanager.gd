@@ -107,14 +107,19 @@ func restartround():
 		
 	if shopCycle % 2 != 0:
 		# shopCycle is odd
-		setTrackVolume(4, -80.0) # melody
-			
+		setTrackVolume(4, -80.0) # Start completely silent
+		
+		var herecomesmelody := create_tween()
+		herecomesmelody.tween_method(func(vol: float): setTrackVolume(4, vol), -80.0, 0.0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT) # i love tweens they are the goatttt
+				
 		if randf() <= 0.5:
 			setTrackVolume(6, -80.0) # hats
 	else:
 		# shopCycle is even
-		if randf() <= 0.75: # bit of chance not to play so not boooring
-			setTrackVolume(4, 0.0) # melody
+		if randf() <= 0.66: # bit of chance not to play so not boooring
+			var syncstream := music.stream as AudioStreamSynchronized
+			if not syncstream and syncstream.get_sync_stream_volume(4) > -75.0: # if channel 4 track volume not > -80
+				setTrackVolume(4, -80.0) # melody
 
 	if shopCycle % 3 == 0:
 		# divisible by 3
@@ -123,9 +128,7 @@ func restartround():
 	if shopCycle % 4 == 0:
 		setTrackVolume(0, -80.0) # bass
 
-
 	await get_tree().create_timer(fourbars).timeout
-
 
 
 # boring helper functions

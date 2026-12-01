@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://cjnxsyfpslufq"]
+[gd_scene load_steps=22 format=3 uid="uid://cjnxsyfpslufq"]
 
 [ext_resource type="PackedScene" uid="uid://bb4vriqs8koif" path="res://scenes/effects.tscn" id="1_con2f"]
 [ext_resource type="PackedScene" uid="uid://e3lkvta0rwwl" path="res://scenes/bg.tscn" id="1_yqeox"]
@@ -10,8 +10,11 @@
 [ext_resource type="StyleBox" uid="uid://bnapb8o0hwfyo" path="res://scenes/styleboxoutline.tres" id="6_i6lef"]
 [ext_resource type="Script" uid="uid://c7eash3p64cpr" path="res://scripts/jackpotfinder.gd" id="7_v86rl"]
 [ext_resource type="Script" uid="uid://otsknugv8xwc" path="res://scripts/seedcopy.gd" id="9_mxgkd"]
+[ext_resource type="Texture2D" uid="uid://b4pfnfeslgvx" path="res://textures/ball.png" id="10_3dmrc"]
 [ext_resource type="Script" uid="uid://b8sjnr7ejdm0p" path="res://scripts/menumusic.gd" id="10_g6gyw"]
 [ext_resource type="AudioStream" uid="uid://lhm5xgjvfsx1" path="res://music/bass.wav" id="11_3dmrc"]
+[ext_resource type="Texture2D" uid="uid://cuuklkhgsm1ri" path="res://textures/arrow.png" id="11_81l6r"]
+[ext_resource type="Script" uid="uid://f8vpuk36b7ok" path="res://scripts/menuball.gd" id="11_rsfmq"]
 [ext_resource type="AudioStream" uid="uid://17omsk1n14ms" path="res://music/chords.wav" id="12_81l6r"]
 [ext_resource type="AudioStream" uid="uid://vl3p84t4jbmk" path="res://music/kickride.wav" id="13_rsfmq"]
 [ext_resource type="AudioStream" uid="uid://b3na31qyde6xj" path="res://music/snare.wav" id="14_oi1it"]
@@ -88,6 +91,7 @@ text = "v0.?? | Hover here for credits..."
 vertical_alignment = 2
 
 [node name="creditpanel" type="Panel" parent="title"]
+visible = false
 offset_left = 8.0
 offset_top = 423.0
 offset_right = 208.0
@@ -474,6 +478,25 @@ text = "Last Seed: _______"
 horizontal_alignment = 2
 vertical_alignment = 2
 script = ExtResource("9_mxgkd")
+
+[node name="ballSprite" type="Sprite2D" parent="playmenu"]
+position = Vector2(979.99994, 523)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_3dmrc")
+script = ExtResource("11_rsfmq")
+
+[node name="rightArrow" type="Sprite2D" parent="playmenu/ballSprite"]
+modulate = Color(1, 1, 1, 0.2627451)
+position = Vector2(340, 0)
+scale = Vector2(0.49999997, 0.49999997)
+texture = ExtResource("11_81l6r")
+
+[node name="leftArrow" type="Sprite2D" parent="playmenu/ballSprite"]
+modulate = Color(1, 1, 1, 0.2627451)
+position = Vector2(-340, 0)
+rotation = 3.1415927
+scale = Vector2(0.49999997, 0.49999997)
+texture = ExtResource("11_81l6r")
 
 [node name="seedcracker" type="Node2D" parent="."]
 script = ExtResource("7_v86rl")

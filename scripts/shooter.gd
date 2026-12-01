@@ -20,6 +20,12 @@ func _ready() -> void:
 	rng.seed = Globals.seed + 1
 	
 	self.modulate = Color('ffffff00')
+	$ballSprite.modulate = Globals.ballcolour
+	
+	if Globals.ballcolour != Color.WHITE:
+		$path.default_color = Color(Color(Globals.ballcolour).to_html(false) + '13') # some magic to make path cool yay
+	else:
+		$path.default_color = Color(Color(Globals.ballcolour).to_html(false) + '43') # less transparent
 	
 	var tween = create_tween()
 	tween.tween_property(self, "modulate", Color('ffffff'), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -27,7 +33,7 @@ func _ready() -> void:
 	await tween.finished
 	
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and not event.relative.is_zero_approx():
+	if event is InputEventMouseMotion and not event.relative.is_zero_approx(): # wow look its not controller
 		if Globals.onController:
 			Globals.onController = false
 		look_at(get_global_mouse_position())
@@ -42,29 +48,29 @@ func _physics_process(delta: float) -> void:
 	if spamtimer > 0:
 		spamtimer -= delta
 	
-	if Input.is_action_pressed("aimup"):
+	if Input.is_action_pressed("aimup"): # controller aim
 		rotate(-turnspeed)
 		if not Globals.onController:
 			Globals.onController = true
 		
-	elif Input.is_action_pressed("aimdown"):
+	elif Input.is_action_pressed("aimdown"): # controller aim
 		rotate(turnspeed)
 		if not Globals.onController:
 			Globals.onController = true
 
-	if Input.is_action_pressed("uppc"):
+	if Input.is_action_pressed("uppc"): # mouse aim
 		rotate(-turnspeed)
 		if Globals.onController:
 			Globals.onController = false
 		
-	elif Input.is_action_pressed("downpc"):
+	elif Input.is_action_pressed("downpc"): # mouse aim
 		rotate(turnspeed)
 		if Globals.onController:
 			Globals.onController = false
 			
 	update_trajectory()
-
-	if Input.is_action_just_pressed("shoot"):
+ 
+	if Input.is_action_just_pressed("shoot"): # tap
 		if Globals.canshoot and cooldowntimer <= 0:
 			shoot()
 			cooldowntimer = Globals.cooldownspeed
@@ -91,7 +97,7 @@ func shoot() -> void:
 	get_parent().add_child(clone)
 	
 	var fwddir = Vector2.RIGHT.rotated(rotation)
-	clone.apply_central_impulse(fwddir * shootSpeed)
+	clone.apply_central_impulse(fwddir * shootSpeed) # fly
 
 func hitsomething(): # when hit something
 	$ballSprite.scale *= sizedecay
@@ -107,7 +113,6 @@ func _on_kill_body_entered(body: Node2D) -> void:
 func update_trajectory() -> void:
 	path.clear_points()
 	
-	# Fixed gravity calculation: multiply vector direction by gravity strength and scale
 	var grav: Vector2 = (
 		ProjectSettings.get_setting("physics/2d/default_gravity_vector")
 		* ProjectSettings.get_setting("physics/2d/default_gravity")

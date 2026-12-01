@@ -1,7 +1,5 @@
 extends RigidBody2D
 
-# 2376711
-
 @export var hitTrauma := 0.1
 
 @export var leftmost : int
@@ -31,8 +29,6 @@ func _ready() -> void:
 		await get_tree().process_frame
 		position = Vector2(10000,10000)
 		
-	print(rng.seed)
-	
 func spawn(clones):
 	if isMain:
 		self.visible = true

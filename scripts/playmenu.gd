@@ -40,6 +40,10 @@ func _ready() -> void:
 
 	$begin.focus_neighbor_top = $itSLIDER.get_path()
 
+	await get_tree().create_timer(1.6).timeout
+	for c in get_children():
+		c.modulate = Color('ffffff')
+
 func _on_mq_slider_value_changed(value: float) -> void:
 	var am = snappedf(remap(value, 0, 100, 1.1, 4), 0.05)
 	$mqAMOUNT.text = str(am) + 'x'
@@ -66,14 +70,14 @@ func _on_easy_pressed() -> void:
 
 func _on_medium_pressed() -> void:
 	$mqSLIDER.value = 18 # ~1.6x
-	$tiSLIDER.value = 51 # 10%
+	$tiSLIDER.value = 45 # 9%
 	$itSLIDER.value = 6 # 7
 	
 	updateall()
 
 func _on_hard_pressed() -> void:
 	$mqSLIDER.value = 24.3 # 1.8x
-	$tiSLIDER.value = 76 # 15%
+	$tiSLIDER.value = 51 # 10%
 	$itSLIDER.value = 4 # 5
 	
 	updateall()

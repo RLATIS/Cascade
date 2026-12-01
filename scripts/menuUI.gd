@@ -15,14 +15,14 @@ func _ready() -> void:
 	
 	usingcontroller = Globals.onController
 	
-	for c in get_children():
-		if c is CanvasItem:
-			c.modulate = Color('ffffff00')
-			var tween = create_tween()
-			tween.tween_property(c, "modulate", Color('ffffff'), 2.0)
-	
-	creditpanel.modulate = Color('ffffff00')
-	creditpanel.visible = true
+	for child in get_parent().get_children():
+		var targets = child.get_children() if child is not CanvasItem else [child]
+		for c in targets:
+			if c is CanvasItem and 'playmenu' not in c.name:
+				c.modulate = Color('ffffff00')
+				var tween = create_tween()
+				tween.tween_property(c, "modulate", Color('ffffff'), 1.55)
+
 	
 	$play.focus_mode = Control.FOCUS_ALL
 	$exit.focus_mode = Control.FOCUS_ALL
@@ -41,6 +41,11 @@ func _ready() -> void:
 	$play.grab_focus()
 	
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	await get_tree().create_timer(1.6).timeout
+	
+	creditpanel.modulate = Color('ffffff00')
+	creditpanel.visible = true
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("x"):
@@ -110,14 +115,24 @@ func _on_button_pressed() -> void: # play
 	playmenu.get_node('medium').grab_focus()
 	
 	for m in playmenu.get_children():
-		if m is CanvasItem:
-			m.self_modulate = Color.WHITE # reset selfmodulate or die
-			m.modulate = Color('ffffff00')
-			var mt = create_tween()
-			if m.name != 'lastseed':
-				mt.tween_property(m, 'modulate', Color('ffffff'), 0.5)
-			else:
-				mt.tween_property(m, 'modulate', Color('ffffff98'), 0.5)
+		m.modulate = Color('ffffff00')
+		var mt = create_tween()
+		
+		if 'ball' in m.name.to_lower():
+			m.upd() 
+			m.modulate = Color.WHITE 
+			for aa in m.get_children():
+				aa.self_modulate = Color.WHITE
+				aa.modulate = Color('ffffff00')
+				create_tween().tween_property(aa, 'modulate', Color('ffffff43'), 0.5)
+				
+		elif m.name != 'lastseed':
+			m.self_modulate = Color.WHITE
+			mt.tween_property(m, 'modulate', Color('ffffff'), 0.5)
+		else:
+			m.self_modulate = Color.WHITE
+			mt.tween_property(m, 'modulate', Color('ffffff98'), 0.5)
+
 
 	await get_tree().create_timer(0.5).timeout
 	
@@ -137,7 +152,6 @@ func credhide() -> void:
 		credittween.kill()
 	credittween = create_tween()
 	credittween.tween_property(creditpanel, 'modulate', Color('ffffff00'), 0.5)
-
 
 func _on_begin_pressed() -> void:
 	fadeouteverything(get_tree().current_scene, true)

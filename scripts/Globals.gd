@@ -2,7 +2,7 @@ extends Node2D
 
 # CHANGEABLE VARIABLES 
 
-var version := 0.82
+var version := 0.85
 var initclones := 7
 var initcooldownspeed = 0.7
 var initroundlength := 10.0
@@ -92,6 +92,8 @@ var seed := 1
 var rng = RandomNumberGenerator.new()
 var lastseed := 999999999999
 var amUpgrades := 0
+
+var ballcolour := Color.WHITE
 
 var onController := false:
 	set(value):
@@ -335,9 +337,12 @@ func newgame() -> void:
 	money = 0.0
 	scorePerTarget = 0
 	baseSPT = 0
+
 	ownedUpgrades.clear()
 
 	await get_tree().process_frame # so can find child
+	
+	money = 0.0
 	
 	psicons = get_tree().root.find_children("*ps4icon*", "", true, false)
 	print(psicons)

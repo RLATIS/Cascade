@@ -37,9 +37,15 @@ func upd() -> void:
 			get_tree().paused = false
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("pause"):
+	if Input.is_action_just_pressed('pause'):
 		paused = not paused
 		upd()
+		
+	if Input.is_action_just_pressed('x'):
+		var focused = get_viewport().gui_get_focus_owner()
+
+		if focused is Button:
+			focused.emit_signal('pressed')
 
 func _on_resume_pressed() -> void:
 	paused = false

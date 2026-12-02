@@ -62,6 +62,8 @@ func _on_it_slider_value_changed(value: float) -> void:
 	Globals.initclones = value
 	
 func _on_easy_pressed() -> void:
+	Globals.playsound('res://sounds/shoot.wav', randf_range(0.95, 1.05))
+	
 	$mqSLIDER.value = 11 # 1.4x
 	$tiSLIDER.value = 35 # ~7%
 	$itSLIDER.value = 8 # 9
@@ -69,6 +71,8 @@ func _on_easy_pressed() -> void:
 	updateall()
 
 func _on_medium_pressed() -> void:
+	Globals.playsound('res://sounds/shoot.wav', randf_range(0.95, 1.05))
+
 	$mqSLIDER.value = 18 # ~1.6x
 	$tiSLIDER.value = 45 # 9%
 	$itSLIDER.value = 6 # 7
@@ -76,6 +80,8 @@ func _on_medium_pressed() -> void:
 	updateall()
 
 func _on_hard_pressed() -> void:
+	Globals.playsound('res://sounds/shoot.wav', randf_range(0.95, 1.05))
+	
 	$mqSLIDER.value = 24.3 # 1.8x
 	$tiSLIDER.value = 51 # 10%
 	$itSLIDER.value = 4 # 5

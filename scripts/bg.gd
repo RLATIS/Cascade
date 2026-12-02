@@ -10,16 +10,21 @@ var hue
 
 func _ready() -> void:
 	hue = initcol2.h
-
-func _process(delta: float) -> void: 
+	updatebg() # no black frame
+	
+	Globals.recalcpsicons() # just put this here for the fun of it ig
+ 
+func _process(delta: float) -> void:
 	hue = fmod(hue + delta * rainbowSPEED, 1.0)
-	
+	updatebg()
+
+func updatebg() -> void:
 	var chosen := Color.from_hsv(hue, 0.87, 0.4, 0.5)
-	
-	var col1 := chosen.darkened(0.625) # darken it
-	col1.a = 0.5 # transparentify it 
-	
-	var shaderMat := bg.material as ShaderMaterial # find the actual mat
-	
-	shaderMat.set_shader_parameter('col1', col1) 
+
+	var col1 := chosen.darkened(0.625)
+	col1.a = 0.5
+
+	var shaderMat := bg.material as ShaderMaterial
+
+	shaderMat.set_shader_parameter('col1', col1)
 	shaderMat.set_shader_parameter('col2', chosen)

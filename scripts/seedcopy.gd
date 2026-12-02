@@ -14,7 +14,11 @@ func _ready() -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if '_' not in self.text:
-			DisplayServer.clipboard_set(str(Globals.seed))
+			if 'last' in self.name:
+				DisplayServer.clipboard_set(str(Globals.lastseed))
+			else:
+				DisplayServer.clipboard_set(str(Globals.seed))
+
 			Globals.playsound('res://sounds/rainbow.wav', randf_range(0.9, 1.1))
 			
 			var copiedtext = self.duplicate()

@@ -57,7 +57,7 @@ func hit(addscore := true, dopart := true, dosound := true):
 		if addscore:
 			Globals.score += Globals.scorePerTarget
 		
-		if rng.randf() <= 0.00909090909: # 1 in 110
+		if rng.randf() <= 1/Globals.rchance: # 1 in rchance
 			isRainbow = true
 		else:
 			isRainbow = false

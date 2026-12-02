@@ -315,22 +315,23 @@ debug_color = Color(0.941658, 0.19792655, 0.35732526, 0)
 [node name="statsLabel" type="Label" parent="."]
 visible = false
 offset_left = -250.0
-offset_top = -61.5
+offset_top = -66.5
 offset_right = 111.0
-offset_bottom = 61.5
+offset_bottom = 66.5
 theme_override_fonts/font = ExtResource("9_85g3d")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 text = "Round Length: 20.0 secs
 Targets: 25
 Cooldown: 0.0 secs
 Score Per Target: 1
 Shop Tax: 100%
 Upgrades: 0
+Rainbow Chance: 1/130
 Press 'E' to exit shop."
 
 [node name="ps4iconO" type="Sprite2D" parent="statsLabel"]
 visible = false
-position = Vector2(75, 96.5)
+position = Vector2(70, 125.5)
 scale = Vector2(1.34, 1.34)
 texture = ExtResource("10_trceg")
 

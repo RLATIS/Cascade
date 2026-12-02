@@ -30,10 +30,14 @@ func _input(event: InputEvent) -> void:
 			print('right arrow clicked')
 			selected += 1
 			upd()
+			
+			Globals.playsound('res://sounds/upgrade.wav', 1.1)
 		elif leftArrow.get_rect().has_point(leftArrow.to_local(event.position)):
 			print('left arrow clicked')
 			selected -= 1
 			upd()
+
+			Globals.playsound('res://sounds/upgrade.wav', 0.96)
 
 func upd():
 	if selected > len(colours) - 1: # loop

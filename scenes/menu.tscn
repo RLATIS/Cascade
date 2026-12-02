@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cjnxsyfpslufq"]
+[gd_scene load_steps=25 format=3 uid="uid://cjnxsyfpslufq"]
 
 [ext_resource type="PackedScene" uid="uid://bb4vriqs8koif" path="res://scenes/effects.tscn" id="1_con2f"]
 [ext_resource type="PackedScene" uid="uid://e3lkvta0rwwl" path="res://scenes/bg.tscn" id="1_yqeox"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://boulo28mwkp2s" path="res://scripts/playmenu.gd" id="6_g3eks"]
 [ext_resource type="StyleBox" uid="uid://bnapb8o0hwfyo" path="res://scenes/styleboxoutline.tres" id="6_i6lef"]
 [ext_resource type="Script" uid="uid://c7eash3p64cpr" path="res://scripts/jackpotfinder.gd" id="7_v86rl"]
+[ext_resource type="Script" uid="uid://bfqh1pi62vn33" path="res://scripts/coolbuttonselect.gd" id="9_fy8yy"]
 [ext_resource type="Script" uid="uid://otsknugv8xwc" path="res://scripts/seedcopy.gd" id="9_mxgkd"]
 [ext_resource type="Texture2D" uid="uid://b4pfnfeslgvx" path="res://textures/ball.png" id="10_3dmrc"]
 [ext_resource type="Script" uid="uid://b8sjnr7ejdm0p" path="res://scripts/menumusic.gd" id="10_g6gyw"]
@@ -16,7 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://cuuklkhgsm1ri" path="res://textures/arrow.png" id="11_81l6r"]
 [ext_resource type="Script" uid="uid://f8vpuk36b7ok" path="res://scripts/menuball.gd" id="11_rsfmq"]
 [ext_resource type="AudioStream" uid="uid://17omsk1n14ms" path="res://music/chords.wav" id="12_81l6r"]
+[ext_resource type="Texture2D" uid="uid://dcyrxy0qafpof" path="res://textures/PS4_ICON23.png" id="13_oi1it"]
 [ext_resource type="AudioStream" uid="uid://vl3p84t4jbmk" path="res://music/kickride.wav" id="13_rsfmq"]
+[ext_resource type="Texture2D" uid="uid://d4gwitdm2pxc7" path="res://textures/PS4_ICON28.png" id="14_fy8yy"]
 [ext_resource type="AudioStream" uid="uid://b3na31qyde6xj" path="res://music/snare.wav" id="14_oi1it"]
 [ext_resource type="AudioStream" uid="uid://c5x3smx6icii2" path="res://music/hat.wav" id="17_lnf0i"]
 
@@ -127,6 +130,7 @@ fontspace.com
 (Pixelated Elegance)"
 
 [node name="uimenu1" type="CanvasLayer" parent="." node_paths=PackedStringArray("bginthisscene", "playmenu", "creditpanel", "credittext", "lastseed", "music")]
+visible = false
 script = ExtResource("3_4ytvr")
 bginthisscene = NodePath("../bg")
 playmenu = NodePath("../playmenu")
@@ -182,7 +186,6 @@ scale = Vector2(1.6, 1.6)
 texture = ExtResource("5_g3eks")
 
 [node name="playmenu" type="CanvasLayer" parent="."]
-visible = false
 script = ExtResource("6_g3eks")
 
 [node name="presets" type="Label" parent="playmenu"]
@@ -219,10 +222,11 @@ theme_override_fonts/font = ExtResource("3_mhnvy")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/focus = ExtResource("6_i6lef")
 text = "Easy"
+script = ExtResource("9_fy8yy")
 
 [node name="ps4iconX" type="Sprite2D" parent="playmenu/easy"]
 visible = false
-position = Vector2(119, 18.5)
+position = Vector2(52.999996, 51.999996)
 scale = Vector2(1.6, 1.6)
 texture = ExtResource("5_g3eks")
 
@@ -245,7 +249,7 @@ text = "Medium"
 
 [node name="ps4iconX" type="Sprite2D" parent="playmenu/medium"]
 visible = false
-position = Vector2(119, 18.5)
+position = Vector2(89.5, 49.5)
 scale = Vector2(1.6, 1.6)
 texture = ExtResource("5_g3eks")
 
@@ -268,7 +272,7 @@ text = "Hard"
 
 [node name="ps4iconX" type="Sprite2D" parent="playmenu/hard"]
 visible = false
-position = Vector2(119, 18.5)
+position = Vector2(54.500008, 51.999996)
 scale = Vector2(1.6, 1.6)
 texture = ExtResource("5_g3eks")
 
@@ -310,7 +314,7 @@ text = "Begin"
 
 [node name="ps4iconX" type="Sprite2D" parent="playmenu/begin"]
 visible = false
-position = Vector2(119, 18.5)
+position = Vector2(149, 19)
 scale = Vector2(1.6, 1.6)
 texture = ExtResource("5_g3eks")
 
@@ -497,6 +501,18 @@ position = Vector2(-340, 0)
 rotation = 3.1415927
 scale = Vector2(0.49999997, 0.49999997)
 texture = ExtResource("11_81l6r")
+
+[node name="ps4iconSQUARE" type="Sprite2D" parent="playmenu"]
+visible = false
+position = Vector2(921, 523)
+scale = Vector2(1.34, 1.34)
+texture = ExtResource("13_oi1it")
+
+[node name="ps4iconTRI" type="Sprite2D" parent="playmenu"]
+visible = false
+position = Vector2(1039, 523)
+scale = Vector2(1.34, 1.34)
+texture = ExtResource("14_fy8yy")
 
 [node name="seedcracker" type="Node2D" parent="."]
 script = ExtResource("7_v86rl")

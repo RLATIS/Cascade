@@ -7,14 +7,11 @@ extends CanvasLayer
 @export var lastseed : Label
 @export var music : Node2D
 
-var usingcontroller := false
 var credittween: Tween
 
 func _ready() -> void:
 	credittext.text = 'v' + str(Globals.version) + ' | Hover here for credits...'
-	
-	usingcontroller = Globals.onController
-	
+		
 	for child in get_parent().get_children():
 		var targets = child.get_children() if child is not CanvasItem else [child]
 		for c in targets:
@@ -56,20 +53,20 @@ func _input(event: InputEvent) -> void:
 
 	# switch to mouse mode
 	if event is InputEventMouseMotion and not event.relative.is_zero_approx():
-		if usingcontroller:
-			usingcontroller = false
+		if Globals.onController:
+			Globals.onController = false
 			_update_icons()
 	
 	# switch back to controller
 	elif event is InputEventJoypadButton or (event is InputEventJoypadMotion and abs(event.axis_value) > 0.2):
-		if not usingcontroller:
-			usingcontroller = true
+		if not Globals.onController:
+			Globals.onController = true
 			_update_icons()
 
 func _update_icons() -> void:
 	var focused = get_viewport().gui_get_focus_owner()
-	for btn in [$play, $exit]:
-		btn.get_node("ps4iconX").visible = (usingcontroller and btn == focused)
+	#for btn in [$play, $exit]:
+	#	btn.get_node("ps4iconX").visible = (Globals.onController and btn == focused)
 
 func fadeouteverything(node: Node, reallyeverything=false, time=0.5) -> void:
 	if 'bg' in node.name:
@@ -154,6 +151,9 @@ func credhide() -> void:
 	credittween.tween_property(creditpanel, 'modulate', Color('ffffff00'), 0.5)
 
 func _on_begin_pressed() -> void:
+	Globals.playsound('res://sounds/shoot.wav', randf_range(1.95, 2.0))
+	Globals.playsound('res://sounds/upgrade.wav', randf_range(1.0, 1.1), -3.0)
+	
 	fadeouteverything(get_tree().current_scene, true)
 	music.tapestop()
 	

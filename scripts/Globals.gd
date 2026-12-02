@@ -2,13 +2,14 @@ extends Node2D
 
 # CHANGEABLE VARIABLES 
 
-var version := 0.85
+var version := 0.87
 var initclones := 7
 var initcooldownspeed = 0.7
 var initroundlength := 10.0
 var taxincrement := 0.1
 var quota := 3.0
 var quotamultiply := 1.5
+var initrainbowchance := 130
 
 # Name: {cost, rarity}
 # Lower weight makes it rarer
@@ -49,6 +50,8 @@ var upgradesinit := {
 	'Greed (+1x SPT for each $6 held)': { 'cost': 5, 'weight': 3.5 },
 	'Big Spender (x1.5 SPT for every 2 upgrades)': { 'cost': 5, 'weight': 3.5 },
 	'Snowball (x1.2 SPT for each round beaten)': { 'cost': 5, 'weight': 3.5 },
+	
+	'Increase Rainbow Chance by 3%': { 'cost': 5, 'weight': 3.5 },
 	
 	# idrk
 	'Frenzy (x3 Score, -25% cooldown, -1.5s round length)': { 'cost': 4, 'weight': 1 },
@@ -92,6 +95,10 @@ var seed := 1
 var rng = RandomNumberGenerator.new()
 var lastseed := 999999999999
 var amUpgrades := 0
+var lowkeyjustrestartedMONEY := true
+var rchance := 130
+
+var readyformoney := false
 
 var ballcolour := Color.WHITE
 
@@ -219,6 +226,9 @@ func updateStats():
 			scorePerTarget *= 8
 			roundlength *= 0.5
 			
+		elif up.begins_with('Increase Rainbow Chance'):
+			rchance *= 0.97 # 3%
+			
 	for up in ownedUpgrades: # once off
 		if up.begins_with("Coin Flip"):
 			var mult := 4.0 if rng.randf() < 0.5 else 0.5
@@ -239,14 +249,15 @@ func updateStats():
 	cooldownspeed = snappedf(cooldownspeed, 0.01)
 	money = snappedf(money, 0.01)
 
-	statsLabel.text = "Round length: {roundlength} secs\nTargets: {targets}\nShooting Cooldown: {cooldownspeed} secs\nScore Per Target: {spt}\nShop Tax: {t}% {tfrozen}\nUpgrades: {u}\nPress 'E' to exit shop.".format({
+	statsLabel.text = "Round length: {roundlength} secs\nTargets: {targets}\nShooting Cooldown: {cooldownspeed} secs\nScore Per Target: {spt}\nShop Tax: {t}% {tfrozen}\nUpgrades: {u}\nRainbow Chance: 1/{rc}\nPress 'E' to exit shop.".format({
 		"roundlength": formatcommas(roundlength),
 		"targets": formatcommas(targets+1),
 		"cooldownspeed": cooldownspeed,
 		'spt': formatcommas(scorePerTarget),
 		't': str(snappedf((tax * 100.0) - 100.0, 0.01)),
 		'tfrozen': (' (Frozen!)' if 'Cheapskate (Freeze shop tax)' in ownedUpgrades else ''),
-		'u': amUpgrades
+		'u': amUpgrades,
+		'rc': round(rchance)
 	})
 
 func entershop(): # called upon enter shop
@@ -326,7 +337,14 @@ func playsound(path: String, pitch: float = 1.0, volume: float = 0.0):
 	await player.finished
 	player.queue_free() # delete
 
+func recalcpsicons():
+	psicons = get_tree().root.find_children("*ps4icon*", "", true, false)
+	print(psicons)
+
 func newgame() -> void:
+	rchance = initrainbowchance
+	lowkeyjustrestartedMONEY = true
+	
 	rng.seed = seed
 	print('STARTED NEW GAME ON ', seed)
 
@@ -342,18 +360,20 @@ func newgame() -> void:
 
 	await get_tree().process_frame # so can find child
 	
-	money = 0.0
+	Globals.money = 0.0 # worth a shot tbh idk why it isnt resetting
 	
-	psicons = get_tree().root.find_children("*ps4icon*", "", true, false)
-	print(psicons)
+	recalcpsicons()
 			
 	statsLabel = get_tree().current_scene.find_child("statsLabel", true, false)
 	musicManager = get_tree().current_scene.find_child("musicmanager", true, false)
 
 	ui = get_tree().current_scene.find_child("ui", true, false)
+	ui.updateLabels()
 
 	if statsLabel == null:
 		statsLabel = ui.statsLabel # good because it is referenced inside ui
 
 	statsLabel.visible = false
 	updateStats()
+
+	readyformoney = true

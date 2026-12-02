@@ -39,8 +39,16 @@ func _ready() -> void:
 		c.modulate = Color('ffffff00')
 		var ct = create_tween()
 		ct.tween_property(c, 'modulate', Color('ffffff'), 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-		
-	await get_tree().create_timer(2.3).timeout
+	
+	await get_tree().create_timer(0.05).timeout
+
+	Globals.lowkeyjustrestartedMONEY = false
+	Globals.money = 0
+	Globals.score = 0
+
+	updateLabels()
+
+	await get_tree().create_timer(2.25).timeout
 
 	restartround()
 
@@ -68,7 +76,7 @@ func _process(delta: float) -> void:
 		var scoreDiff: float = Globals.score - lastScoreCheckedForMoney
 		lastScoreCheckedForMoney = Globals.score
 
-		if scoreDiff > 0.0 and Globals.scorePerTarget > 0.0:
+		if Globals.readyformoney and scoreDiff > 0.0 and Globals.scorePerTarget > 0.0: # money money money
 			moneyScoreRemainder += scoreDiff / Globals.scorePerTarget
 
 			var moneyEarned := floori(moneyScoreRemainder / scorePerMoney)
@@ -113,13 +121,15 @@ func _process(delta: float) -> void:
 		if Globals.score >= Globals.quota: # win!!
 			Globals.playsound('res://sounds/shop.wav', randf_range(0.9, 1.1), randf_range(3.0, 5.0))
 			
-			
 			cam.trauma += 0.8
 			
 			Globals.canshoot = true
 			upgradeBall.spawnupgrades()
 			statsLabel.visible = true
 			Globals.quota = snapped(Globals.quota * Globals.quotamultiply, 0.5)
+			
+			updateLabels(true)
+			
 			Globals.calcTax()
 			
 			Globals.entershop()

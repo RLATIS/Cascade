@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 		rotate(-turnspeed)
 		if not Globals.onController:
 			Globals.onController = true
-		
+			
 	elif Input.is_action_pressed("aimdown"): # controller aim
 		rotate(turnspeed)
 		if not Globals.onController:
@@ -81,7 +81,12 @@ func _physics_process(delta: float) -> void:
 			shoot()
 			cooldowntimer = Globals.cooldownspeed + 0.2 # slower
 			Globals.playsound('res://sounds/shoot.wav', rng.randf_range(0.7, 1.3))
-		
+
+	if Globals.onController:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 func shoot() -> void:
 	var clone = self.duplicate() as RigidBody2D
 	clone.isClone = true

@@ -32,7 +32,8 @@ func _ready() -> void:
 	await get_tree().create_timer(3.63).timeout
 	
 	music.volume_db = defaultvolume
-	restart(1.33)
+	if not Globals.LEAVINGGAME:
+		restart(1.33)
 	
 	if randf() <= 0.5:
 		setTrackVolume(4, 0.0)
@@ -70,7 +71,7 @@ func shop():
 			[1, 5],
 			[0, 2, 3, 4]
 		]
-		
+
 		var active = patterns[sc2 % patterns.size()]
 		sc2 += 1
 
@@ -107,10 +108,13 @@ func restartround():
 		
 	if shopCycle % 2 != 0:
 		# shopCycle is odd
-		setTrackVolume(4, -80.0) # Start completely silent
+		var syncstream := music.stream as AudioStreamSynchronized
+		if not syncstream and syncstream.get_sync_stream_volume(4) > -75.0: # if melody not playing
+			if randf() <= 0.2:
+				setTrackVolume(4, -80.0) # start silent
 		
-		var herecomesmelody := create_tween()
-		herecomesmelody.tween_method(func(vol: float): setTrackVolume(4, vol), -80.0, 0.0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT) # i love tweens they are the goatttt
+				var herecomesmelody := create_tween()
+				herecomesmelody.tween_method(func(vol: float): setTrackVolume(4, vol), -80.0, 0.0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT) # i love tweens they are the goatttt
 				
 		if randf() <= 0.5:
 			setTrackVolume(6, -80.0) # hats
@@ -118,7 +122,7 @@ func restartround():
 		# shopCycle is even
 		if randf() <= 0.66: # bit of chance not to play so not boooring
 			var syncstream := music.stream as AudioStreamSynchronized
-			if not syncstream and syncstream.get_sync_stream_volume(4) > -75.0: # if channel 4 track volume not > -80
+			if not syncstream and syncstream.get_sync_stream_volume(4) > -75.0: # if melody not playing
 				setTrackVolume(4, -80.0) # melody
 
 	if shopCycle % 3 == 0:
@@ -145,7 +149,7 @@ func setTrackVolume(INDEX: int, VOLUME: float) -> void:
 	if syncstream:
 		syncstream.set_sync_stream_volume(INDEX, VOLUME)
 		
-func setall(VOLUME: float, dont := [], duration := 0.5) -> void:
+func setall(VOLUME: float, dont := [], duration := 0.75) -> void:
 	var syncstream = music.stream as AudioStreamSynchronized
 	if syncstream:
 		for i in range(syncstream.get_stream_count()):

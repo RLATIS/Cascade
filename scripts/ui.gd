@@ -25,8 +25,6 @@ var triggeredyet := false
 var lastScoreCheckedForMoney := 0.0
 var moneyScoreRemainder := 0.0
 
-var LEAVINGGAME := false
-
 var beatenquotatrigger := false
 
 func _ready() -> void:
@@ -65,7 +63,7 @@ func _process(delta: float) -> void:
 	if Globals.money < 0:
 		Globals.money *= -1
 	
-	if timerBar.value > 0 and not LEAVINGGAME:
+	if timerBar.value > 0 and not Globals.LEAVINGGAME:
 		timerBar.value -= (100.0 / Globals.roundlength) * delta
 		
 		if timerBar.value <= 15 and not triggeredyet:
@@ -163,9 +161,10 @@ func _process(delta: float) -> void:
 			var zoominend = create_tween() 
 			zoominend.tween_property(cam, "zoom", Vector2(50.0, 50.0), 4.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 			for c in get_children():
-				var ctween = create_tween()
-				ctween.tween_property(c, 'modulate', Color('ffffff00'), 3.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-			
+				if 'bg' not in c.name:
+					var ctween = create_tween()
+					ctween.tween_property(c, 'modulate', Color('ffffff00'), 3.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+				
 			var pathhidetween = create_tween()
 			pathhidetween.tween_property(path, 'modulate', Color('ffffff00'), 2.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 			
@@ -173,10 +172,14 @@ func _process(delta: float) -> void:
 			
 			var menuSCENE = load("res://scenes/menu.tscn")
 			var menuINSTANCE = menuSCENE.instantiate()
-
+			
+			await get_tree().process_frame
+			
 			# cool bg no jump
 			var bg = menuINSTANCE.get_node("bg")
 			bg.initcol2 = Color.from_hsv(bginthisscene.hue, 0.87, 0.4, 0.5)
+
+			Globals.LEAVINGGAME = false
 
 			# swap
 			var tree = get_tree()
@@ -266,53 +269,61 @@ func waitfornobullets() -> void:
 			break
 			
 		await get_tree().process_frame
+ 
+func _on_quit_pressed() -> void: # really stupid way of doing it
+	if not Globals.LEAVINGGAME:
+		Globals.LEAVINGGAME = true
+		
+		Globals.canshoot = false
+		pausemenu.paused = false
+		pausemenu.upd()
+		
+		
+		get_tree().paused = true 
+		
+		await get_tree().create_timer(0.33)
 
-func _on_quit_pressed() -> void:
-	LEAVINGGAME = true
-	
-	Globals.canshoot = false
-	pausemenu.paused = false
-	pausemenu.upd()
-	
-	
-	get_tree().paused = true 
-	
-	await get_tree().create_timer(0.33)
+		get_tree().paused = true 
 
-	get_tree().paused = true 
+		# reset things here in case globals fails
+		Globals.quota = 3.0
+		Globals.round = 1
+		Globals.money = 0
+		Globals.scorePerTarget = 0
+		Globals.ownedUpgrades.clear()
+		
+		music.tapestop(1.5)
+		
+		$roundLabel.visible = false
+		
+		var zoominend = create_tween() 
+		zoominend.tween_property(cam, "zoom", Vector2(50.0, 50.0), 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		for c in get_children():
+			if 'bg' not in c.name:
+				var ctween = create_tween()
+				ctween.tween_property(c, 'modulate', Color('ffffff00'), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+			
+		var pathhidetween = create_tween()
+		pathhidetween.tween_property(path, 'modulate', Color('ffffff00'), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		
+		await zoominend.finished
+		
+		var menuSCENE = load("res://scenes/menu.tscn")
+		var menuINSTANCE = menuSCENE.instantiate()
 
-	# reset things here in case globals fails
-	Globals.quota = 3.0
-	Globals.round = 1
-	Globals.money = 0
-	Globals.scorePerTarget = 0
-	Globals.ownedUpgrades.clear()
-	
-	music.tapestop(1.5)
-	
-	$roundLabel.visible = false
-	
-	var zoominend = create_tween() 
-	zoominend.tween_property(cam, "zoom", Vector2(50.0, 50.0), 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	for c in get_children():
-		var ctween = create_tween()
-		ctween.tween_property(c, 'modulate', Color('ffffff00'), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	
-	var pathhidetween = create_tween()
-	pathhidetween.tween_property(path, 'modulate', Color('ffffff00'), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	
-	await zoominend.finished
-	
-	var menuSCENE = load("res://scenes/menu.tscn")
-	var menuINSTANCE = menuSCENE.instantiate()
+		await get_tree().process_frame
 
-	# cool bg no jump
-	var bg = menuINSTANCE.get_node("bg")
-	bg.initcol2 = Color.from_hsv(bginthisscene.hue, 0.87, 0.4, 0.5)
+		# cool bg no jump
+		var bg = menuINSTANCE.get_node("bg")
+		bg.initcol2 = Color.from_hsv(bginthisscene.hue, 0.87, 0.4, 0.5)
+		
+		Globals.LEAVINGGAME = false
 
-	# swap
-	var tree = get_tree()
-	var curscene = tree.current_scene
-	tree.root.add_child(menuINSTANCE)
-	tree.current_scene = menuINSTANCE
-	curscene.queue_free()
+		# swap
+		var tree = get_tree()
+		var curscene = tree.current_scene
+		tree.root.add_child(menuINSTANCE)
+		tree.current_scene = menuINSTANCE
+		curscene.queue_free()
+	else:
+		print('it wont load any faster if you spam it pal')

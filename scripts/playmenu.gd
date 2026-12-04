@@ -44,6 +44,12 @@ func _ready() -> void:
 	for c in get_children():
 		c.modulate = Color('ffffff')
 
+func _process(_delta: float) -> void:
+	for child in get_children():
+		if 'icon' in child.name.to_lower():
+			child.visible = Globals.onController
+
+			
 func _on_mq_slider_value_changed(value: float) -> void:
 	var am = snappedf(remap(value, 0, 100, 1.1, 4), 0.05)
 	$mqAMOUNT.text = str(am) + 'x'
@@ -64,8 +70,8 @@ func _on_it_slider_value_changed(value: float) -> void:
 func _on_easy_pressed() -> void:
 	Globals.playsound('res://sounds/shoot.wav', randf_range(0.95, 1.05))
 	
-	$mqSLIDER.value = 11 # 1.4x
-	$tiSLIDER.value = 35 # ~7%
+	$mqSLIDER.value = 13.8 # 1.5x
+	$tiSLIDER.value = 25 # 5%
 	$itSLIDER.value = 8 # 9
 	
 	updateall()
@@ -73,8 +79,8 @@ func _on_easy_pressed() -> void:
 func _on_medium_pressed() -> void:
 	Globals.playsound('res://sounds/shoot.wav', randf_range(0.95, 1.05))
 
-	$mqSLIDER.value = 18 # ~1.6x
-	$tiSLIDER.value = 45 # 9%
+	$mqSLIDER.value = 20.7 # 1.7x
+	$tiSLIDER.value = 35 # 7%
 	$itSLIDER.value = 6 # 7
 	
 	updateall()
@@ -82,8 +88,8 @@ func _on_medium_pressed() -> void:
 func _on_hard_pressed() -> void:
 	Globals.playsound('res://sounds/shoot.wav', randf_range(0.95, 1.05))
 	
-	$mqSLIDER.value = 24.3 # 1.8x
-	$tiSLIDER.value = 51 # 10%
+	$mqSLIDER.value = 31.05 # 2.0x
+	$tiSLIDER.value = 50 # 10%
 	$itSLIDER.value = 4 # 5
 	
 	updateall()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3 uid="uid://bwy770u2xxemf"]
+[gd_scene load_steps=47 format=3 uid="uid://bwy770u2xxemf"]
 
 [ext_resource type="Script" uid="uid://cyquit5jkh1s5" path="res://scripts/Globals.gd" id="1_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bb4vriqs8koif" path="res://scenes/effects.tscn" id="2_eb6dy"]
@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://dwut8j5b8k6b2" path="res://textures/PS4_ICON18.png" id="15_jkv2x"]
 [ext_resource type="StyleBox" uid="uid://bnapb8o0hwfyo" path="res://scenes/styleboxoutline.tres" id="15_muem4"]
 [ext_resource type="Script" uid="uid://dnkvfgx3jm2lh" path="res://scripts/movearound.gd" id="16_jbj1t"]
+[ext_resource type="Script" uid="uid://bfqh1pi62vn33" path="res://scripts/coolbuttonselect.gd" id="17_2f3dj"]
 [ext_resource type="Script" uid="uid://bwjw4wl5moxu2" path="res://scripts/musicmanager.gd" id="19_2wyq8"]
 [ext_resource type="Script" uid="uid://otsknugv8xwc" path="res://scripts/seedcopy.gd" id="19_vxglm"]
 [ext_resource type="AudioStream" uid="uid://lhm5xgjvfsx1" path="res://music/bass.wav" id="20_vxglm"]
@@ -153,7 +154,7 @@ shape = SubResource("CircleShape2D_o6xl0")
 disabled = true
 
 [node name="targetBall" type="RigidBody2D" parent="." node_paths=PackedStringArray("cam", "ui")]
-position = Vector2(830, 57)
+position = Vector2(830, 61.355)
 mass = 99999.0
 gravity_scale = 0.0
 script = ExtResource("4_o6xl0")
@@ -448,6 +449,8 @@ theme_override_fonts/font = ExtResource("9_85g3d")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/focus = ExtResource("15_muem4")
 text = "Resume"
+script = ExtResource("17_2f3dj")
+fnone = false
 
 [node name="ps4iconX" type="Sprite2D" parent="pausemenu/menuRoot/resume"]
 visible = false
@@ -472,6 +475,8 @@ theme_override_fonts/font = ExtResource("9_85g3d")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/focus = ExtResource("15_muem4")
 text = "Quit"
+script = ExtResource("17_2f3dj")
+fnone = false
 
 [node name="ps4iconX" type="Sprite2D" parent="pausemenu/menuRoot/quit"]
 visible = false

@@ -2,7 +2,7 @@ extends Node2D
 
 # CHANGEABLE VARIABLES 
 
-var version := 0.87
+var version := 0.90
 var initclones := 7
 var initcooldownspeed = 0.7
 var initroundlength := 10.0
@@ -47,14 +47,15 @@ var upgradesinit := {
 	'Coin Flip (x4 or ÷2 Score Per Target)': { 'cost': 4, 'weight': 6.4 },
 	
 	# OP everyone going for these
-	'Greed (+1x SPT for each $6 held)': { 'cost': 5, 'weight': 3.5 },
-	'Big Spender (x1.5 SPT for every 2 upgrades)': { 'cost': 5, 'weight': 3.5 },
-	'Snowball (x1.2 SPT for each round beaten)': { 'cost': 5, 'weight': 3.5 },
+	'Greed (+1x SPT for each $6 held)': { 'cost': 5, 'weight': 3.2 },
+	'Big Spender (x1.15 SPT for every 2 upgrades)': { 'cost': 5, 'weight': 3.2 },
+	'Snowball (x1.13 SPT for each round beaten)': { 'cost': 5, 'weight': 3.2 },
 	
-	'Increase Rainbow Chance by 3%': { 'cost': 5, 'weight': 3.5 },
+	'Increase Rainbow Chance by 3%': { 'cost': 4, 'weight': 4.65 },
 	
-	# idrk
+	# rare fellas
 	'Frenzy (x3 Score, -25% cooldown, -1.5s round length)': { 'cost': 4, 'weight': 1 },
+	'Increase Rainbow Chance by 8%': { 'cost': 6, 'weight': 1 },
 	
 	# BUILD PAYOFFS
 	'Overheat (x5 Score if cooldown <= 0.4s)': { 'cost': 4, 'weight': 6 },
@@ -97,16 +98,15 @@ var lastseed := 999999999999
 var amUpgrades := 0
 var lowkeyjustrestartedMONEY := true
 var rchance := 130
-
+var LEAVINGGAME := false
 var readyformoney := false
-
 var ballcolour := Color.WHITE
 
-var onController := false:
-	set(value):
-		if onController != value:
-			onController = value
-			ps4Icons()
+var onController := false #:
+#	set(value):
+#		if onController != value:
+#			onController = value
+#			ps4Icons()
 
 func ps4Icons() -> void:
 	print('switching controller mode')
@@ -217,17 +217,20 @@ func updateStats():
 			scorePerTarget *= 5
 			
 		elif up.begins_with('Big Spender'):
-			scorePerTarget *= 1.5 * (len(ownedUpgrades) / 2)
+			scorePerTarget *= 1.15 * (len(ownedUpgrades) / 2)
 	
 		elif up.begins_with('Snowball'):
-			scorePerTarget *= pow(1.2, round - 1)
+			scorePerTarget *= pow(1.13, round - 1)
 			
 		elif up.begins_with('Hourglass'):
 			scorePerTarget *= 8
 			roundlength *= 0.5
 			
-		elif up.begins_with('Increase Rainbow Chance'):
+		elif up == 'Increase Rainbow Chance by 3%':
 			rchance *= 0.97 # 3%
+			
+		elif up == 'Increase Rainbow Chance by 8%':
+			rchance *= 0.92
 			
 	for up in ownedUpgrades: # once off
 		if up.begins_with("Coin Flip"):
@@ -342,6 +345,7 @@ func recalcpsicons():
 	print(psicons)
 
 func newgame() -> void:
+	LEAVINGGAME = false
 	rchance = initrainbowchance
 	lowkeyjustrestartedMONEY = true
 	

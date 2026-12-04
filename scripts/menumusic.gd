@@ -15,20 +15,24 @@ func _ready() -> void:
 	music.volume_db = -100.0
 
 	music.play()
-	tapestop(0.01)
+	tapestop(0.03)
 	
-	await get_tree().create_timer(0.01).timeout
+	await get_tree().create_timer(0.04).timeout
 	
-	restart(1.0)
+	restart(2.0)
 	
 	await get_tree().create_timer(1.0).timeout
 	
 	setTrackVolume(4, -80.0)
 	music.volume_db = defaultvolume
+	
+	await get_tree().create_timer(3.0 + (28) + 0.04).timeout
+
+	setTrackVolume(5, -80.0)
 
 var cy = 1
 
-func _process(_delta: float) -> void:
+func _process(_delta) -> void:
 	if Input.is_action_just_pressed('mute'):
 		togglemute()
 
@@ -42,17 +46,17 @@ func _on_bars_timeout() -> void: # 4 bars passed
 	setTrackVolume(2, 0.0)
 	
 	if cy % 3 == 0: # if cy divisible by 3
-		setTrackVolume(0, 0.0)
-		setTrackVolume(4, 0.0)
+		setTrackVolume(0, 0.0) # bass
+		setTrackVolume(4, 0.0) # hat
 	elif cy  % 5 == 0:
-		setTrackVolume(1, -80.0)
-		setTrackVolume(2, -80.0)
+		setTrackVolume(1, -80.0) # bass
+		setTrackVolume(2, -80.0) # kick + ride
 	elif cy % 2 == 0: # if cy is odd
-		setTrackVolume(0, 0.0)
-		setTrackVolume(4, -80.0)
+		setTrackVolume(0, 0.0) # bass
+		setTrackVolume(4, -80.0) # hat
 	else:
-		setTrackVolume(0, -80.0)
-		setTrackVolume(4, 0.0)
+		setTrackVolume(0, -80.0) # bass
+		setTrackVolume(4, 0.0) # hat
 
 
 func togglemute():
@@ -118,4 +122,4 @@ func _on_loop_timeout() -> void:
 		$music.play()
 		
 		$"8bars".stop() 
-		$"8bars".play()
+		$"8bars".start()

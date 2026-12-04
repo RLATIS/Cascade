@@ -9,6 +9,8 @@ extends CanvasLayer
 
 var credittween: Tween
 
+var beginning := false
+
 func _ready() -> void:
 	credittext.text = 'v' + str(Globals.version) + ' | Hover here for credits...'
 		
@@ -151,12 +153,17 @@ func credhide() -> void:
 	credittween.tween_property(creditpanel, 'modulate', Color('ffffff00'), 0.5)
 
 func _on_begin_pressed() -> void:
-	Globals.playsound('res://sounds/shoot.wav', randf_range(1.95, 2.0))
-	Globals.playsound('res://sounds/upgrade.wav', randf_range(1.0, 1.1), -3.0)
-	
-	fadeouteverything(get_tree().current_scene, true)
-	music.tapestop()
-	
-	await get_tree().create_timer(0.8).timeout
+	if not beginning:
+		beginning = true
+		Globals.playsound('res://sounds/shoot.wav', randf_range(1.95, 2.0))
+		Globals.playsound('res://sounds/upgrade.wav', 1.24, -3.0)
+		
+		fadeouteverything(get_tree().current_scene, true)
+		music.tapestop()
+		
+		await get_tree().create_timer(0.8).timeout
 
-	begin()
+		begin()
+	else:
+		print('you sneaky bugger, you cant start again!!!!')
+	

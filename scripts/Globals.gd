@@ -2,14 +2,14 @@ extends Node2D
 
 # CHANGEABLE VARIABLES 
 
-var version := 0.90
+var version := 1.0
 var initclones := 7
 var initcooldownspeed = 0.7
 var initroundlength := 10.0
 var taxincrement := 0.1
 var quota := 3.0
 var quotamultiply := 1.5
-var initrainbowchance := 130
+var initrainbowchance := 60
 
 # Name: {cost, rarity}
 # Lower weight makes it rarer
@@ -20,58 +20,67 @@ var upgradesinit := {
 	'+1 Target': { 'cost': 3, 'weight': 47 },
 
 	# TIME BASED THINGS
-	
 	'Rush (-0.66s round)': { 'cost': -5, 'weight': 6 },
 	
-	'Overtime (+2.0s round, +10% cooldown)': { 'cost': 5, 'weight': 10 },
+	'Overtime (+2.0s round, +10% cooldown)': { 'cost': 5, 'weight': 7.5 },
 	
 	'Trigger Finger (-25% cooldown, -2 Targets)': { 'cost': 5, 'weight': 8 }, 
-	'Heavy (x3 Score, +25% cooldown)': { 'cost': 5, 'weight': 6 },
+	'Heavy (x2.5 Score, +25% cooldown)': { 'cost': 5, 'weight': 6 },
 	
 	# TARGETS
 	'+2 Targets': { 'cost': 5, 'weight': 15 },
 	'+3 Targets': { 'cost': 4, 'weight': 2 },
 	'-1 Target': { 'cost': -4, 'weight': 9 },
-	'Deliberate (+70% cooldown, +5 Targets)': { 'cost': 3, 'weight': 3 },
 	
-	'Overstock (+4 Targets, -1.5s round length)': { 'cost': 4, 'weight': 3.7 },
-	'Traffic (+3 Targets, +15% shooting cooldown)': { 'cost': 4, 'weight': 5 }, 
+	'Mitosis (Current Targets *= 1.5, +30% cooldown)': { 'cost': 5, 'weight': 2.5 },
+	
+	'Deliberate (+62% cooldown, +4 Targets)': { 'cost': 3, 'weight': 3 },
+	
+	'Overstock (+2 Targets, -1.2s round length)': { 'cost': 2, 'weight': 3.7 },
+	'Traffic (+3 Targets, +20% shooting cooldown)': { 'cost': 4, 'weight': 5 }, 
 	
 	# MULTIPLIERS
-	'x2 Score Per Target': { 'cost': 5, 'weight': 5},
-	'x5 Score Per Target': { 'cost': 6, 'weight': 2.7},
+	'x2 Score Per Target': { 'cost': 5, 'weight': 4.6},
+	'x4 Score Per Target': { 'cost': 6, 'weight': 2.3},
 	
-	'+10 Score Per Target': { 'cost': 6, 'weight': 3.1},
-	'+3 Score Per Target': { 'cost': 3, 'weight': 6.5},
+	'+5 Score Per Target': { 'cost': 6, 'weight': 3},
+	'+2 Score Per Target': { 'cost': 3, 'weight': 6},
 	
+	'777 (x7 Score if Targets == 7)': { 'cost': 4, 'weight': 4},
+	
+	# yay gambling
 	'Coin Flip (x4 or ÷2 Score Per Target)': { 'cost': 4, 'weight': 6.4 },
-	
+	'Mega Flip (x8 or ÷2 Score Per Target)': { 'cost': 5, 'weight': 1.5 },
+	'Lets Go Gambling! (+3 or -2 Targets)': { 'cost': 3, 'weight': 5 },
+
 	# OP everyone going for these
-	'Greed (+1x SPT for each $6 held)': { 'cost': 5, 'weight': 3.2 },
-	'Big Spender (x1.15 SPT for every 2 upgrades)': { 'cost': 5, 'weight': 3.2 },
+	'Greed (+1x SPT for each $8 held)': { 'cost': 5, 'weight': 3.2 },
+	'Big Spender (x1.12 SPT for every 2 upgrades)': { 'cost': 5, 'weight': 3.2 },
 	'Snowball (x1.13 SPT for each round beaten)': { 'cost': 5, 'weight': 3.2 },
 	
 	'Increase Rainbow Chance by 3%': { 'cost': 4, 'weight': 4.65 },
 	
 	# rare fellas
-	'Frenzy (x3 Score, -25% cooldown, -1.5s round length)': { 'cost': 4, 'weight': 1 },
+	'Frenzy (x3 Score, -25% cooldown, -1.5s round length)': { 'cost': 4, 'weight': 1.5 },
 	'Increase Rainbow Chance by 8%': { 'cost': 6, 'weight': 1 },
 	
 	# BUILD PAYOFFS
 	'Overheat (x5 Score if cooldown <= 0.4s)': { 'cost': 4, 'weight': 6 },
-	'Lonely (x7 Score if Targets <= 4)': { 'cost': 5, 'weight': 6 },
+	'Lonely (x5 Score if Targets <= 4)': { 'cost': 5, 'weight': 6 },
 	'Swarm (+1x SPT for each target)': { 'cost': 4, 'weight': 6 },
-	'Sniper (x6.5 Score if cooldown >= 1.0s)': { 'cost': 5, 'weight': 6},
-	'Long Game (x6 Score if round length >= 15.0s)': { 'cost': 4, 'weight': 6},
+	
+	'Sniper (x4.5 Score if cooldown >= 1.3s)': { 'cost': 5, 'weight': 6 },
+	'Long Game (x5 Score if round length >= 15.0s)': { 'cost': 4, 'weight': 6} ,
+	'Speedrunner (x5 Score if round length <= 5.0s)' : { 'cost': 4, 'weight': 6 },
 
-	'Hourglass (x8 Score, -50% round length)': { 'cost': 6, 'weight': 5},
+	'Hourglass (x7 Score, -50% round length)': { 'cost': 6, 'weight': 5},
 
 	# FREE MONEY
 	'Free Money! (+$15)': { 'cost': 0, 'weight': 3 },
-	'Jackpot! (+$50)': { 'cost': 0, 'weight': 1 },
+	'Jackpot! (+$45)': { 'cost': 0, 'weight': 1 },
 	
-	'Interest (Gain 15% of held money each round)': { 'cost': 5, 'weight': 4},
-	'Cheapskate (Freeze shop tax)': { 'cost': 3, 'weight': 5 }
+	'Interest (Gain 12.5% of held money each round)': { 'cost': 5, 'weight': 4 },
+	'Cheapskate (Freeze shop tax)': { 'cost': 3, 'weight': 3.6 }
 }
 
 # END CHANGEABLE VARIABLES
@@ -122,6 +131,10 @@ func updateStats():
 	roundlength = initroundlength
 	scorePerTarget = 1.0
 
+	for up in ownedUpgrades: # addT ones
+		if up.begins_with('addT'):
+			targets += float(up.replace('addT', ''))
+
 	for up in ownedUpgrades:
 		if up == '+1 Target':
 			targets += 1
@@ -132,24 +145,24 @@ func updateStats():
 		elif up == '+3 Targets':
 			targets += 3
 		
-		elif up == '+10 Score Per Target':
-			scorePerTarget += 10
-		elif up == '+3 Score Per Target':
-			scorePerTarget += 3
+		elif up == '+5 Score Per Target':
+			scorePerTarget += 5
+		elif up == '+2 Score Per Target':
+			scorePerTarget += 2
 		
 		elif up.begins_with('Greed'):
-			scorePerTarget += 1 * floor(money / 6)
+			scorePerTarget += 1 * floor(money / 8)
 		
 		elif up.begins_with('Traffic'):
 			targets += 3
-			cooldownspeed *= 1.15
+			cooldownspeed *= 1.2
 			
 		elif up == 'Shorter shooting cooldown (-10%)':
 			cooldownspeed *= 0.9
 			
 		elif up.begins_with('Deliberate'):
-			cooldownspeed *= 1.70
-			targets += 5
+			cooldownspeed *= 1.62
+			targets += 4
 			
 		elif up == 'Longer round length (+0.66s)':
 			roundlength += 0.66
@@ -165,8 +178,8 @@ func updateStats():
 			targets -= 2
 			
 		elif up.begins_with('Overstock'):
-			targets += 4
-			roundlength -= 1.5
+			targets += 2
+			roundlength -= 1.2
 			
 		elif up.begins_with('Free Money! (+$') or up.begins_with('Jackpot! (+$'):
 			money += up.to_int()
@@ -180,50 +193,34 @@ func updateStats():
 	if roundlength < 0.5:
 		roundlength = 0.5
 	
-	# ONES DEPENDANT ON OTHER ONES
-	for up in ownedUpgrades: 
-		if up.begins_with('Swarm'):
-			scorePerTarget += (1.0 * (targets + 1))
-	
 	# OTHER ONES (Multiply)
 	for up in ownedUpgrades:
-		if up == 'Overheat (x5 Score if cooldown <= 0.4s)':
-			if cooldownspeed <= 0.4:
-				scorePerTarget *= 5
-		elif up.begins_with('Sniper'):
-			if cooldownspeed >= 1.0:
-				scorePerTarget *= 6.5
-				
-		elif up.begins_with('Frenzy'):
+		if up.begins_with('Frenzy'):
 			scorePerTarget *= 3
 			cooldownspeed *= 0.25
 			roundlength -= 1.5
-				
-		elif up.begins_with('Long Game'):
-			if roundlength >= 15.0:
-				scorePerTarget *= 6
-				
-		elif up.begins_with('Lonely'):
-			if targets <= 4:
-				scorePerTarget *= 7
 	
-		elif up == 'Heavy (x3 Score, +25% cooldown)':
-			scorePerTarget *= 3
+		elif up == 'Heavy (x2.5 Score, +25% cooldown)':
+			scorePerTarget *= 2.5
 			cooldownspeed *= 1.25
 		
 		elif up == 'x2 Score Per Target':
 			scorePerTarget *= 2
-		elif up == 'x5 Score Per Target':
-			scorePerTarget *= 5
+		elif up == 'x4 Score Per Target':
+			scorePerTarget *= 4
 			
 		elif up.begins_with('Big Spender'):
-			scorePerTarget *= 1.15 * (len(ownedUpgrades) / 2)
+			scorePerTarget *= 1.12 * (len(ownedUpgrades) / 2)
+	
+		elif up.begins_with('Mitosis'):
+			targets *= 1.5
+			cooldownspeed *= 1.3
 	
 		elif up.begins_with('Snowball'):
 			scorePerTarget *= pow(1.13, round - 1)
 			
 		elif up.begins_with('Hourglass'):
-			scorePerTarget *= 8
+			scorePerTarget *= 7
 			roundlength *= 0.5
 			
 		elif up == 'Increase Rainbow Chance by 3%':
@@ -232,9 +229,50 @@ func updateStats():
 		elif up == 'Increase Rainbow Chance by 8%':
 			rchance *= 0.92
 			
+	# ONES DEPENDANT ON OTHER ONES
+	for up in ownedUpgrades: 
+		if up.begins_with('Swarm'):
+			scorePerTarget += (1.0 * (targets + 1))
+	
+		elif up.begins_with('777 (x7 Score if Targets == 7)'):
+			if targets == 7:
+				scorePerTarget *= 7
+	
+		elif up == 'Overheat (x5 Score if cooldown <= 0.4s)':
+			if cooldownspeed <= 0.4:
+				scorePerTarget *= 5
+				
+		elif up.begins_with('Sniper'):
+			if cooldownspeed >= 1.3:
+				scorePerTarget *= 4.5
+	
+		elif up.begins_with('Long Game'):
+			if roundlength >= 15.0:
+				scorePerTarget *= 5
+				
+		elif up.begins_with('Speedrunner'):
+			if roundlength <= 5.0:
+				scorePerTarget *= 5
+				
+		elif up.begins_with('Lonely'):
+			if targets <= 4:
+				scorePerTarget *= 5
+	
 	for up in ownedUpgrades: # once off
 		if up.begins_with("Coin Flip"):
-			var mult := 4.0 if rng.randf() < 0.5 else 0.5
+			var mult := 4.0 if rng.randf() <= 0.5 else 0.5
+			
+			ownedUpgrades.append('mumu' + str(mult))
+			
+			if mult < 1: # under 1
+				playsound('res://sounds/bad.wav', rng.randf_range(0.9, 1.1), rng.randf_range(3.0, 5.0))
+			
+			scorePerTarget *= mult
+			
+			ownedUpgrades.erase(up)
+			
+		elif up.begins_with('Mega Flip'):
+			var mult := 8.0 if rng.randf() <= 0.5 else 0.5
 			
 			ownedUpgrades.append('mumu' + str(mult))
 			
@@ -245,12 +283,27 @@ func updateStats():
 			
 			ownedUpgrades.erase(up)
 			 
+		elif up.begins_with('Target Gamble (+3 or -2 Targets)'):
+			var addT := 3 if rng.randf() < 0.5 else -2
+			
+			ownedUpgrades.append('addT' + str(addT))
+			
+			if addT < 0: # under 1
+				playsound('res://sounds/bad.wav', rng.randf_range(0.9, 1.1), rng.randf_range(3.0, 5.0))
+						
+			ownedUpgrades.erase(up)
+			
+			targets += addT
+			 
+			
 	for up in ownedUpgrades: # m ones
 		if up.begins_with('mumu'):
 			scorePerTarget *= float(up.replace('mumu', ''))
+
 	
 	cooldownspeed = snappedf(cooldownspeed, 0.01)
 	money = snappedf(money, 0.01)
+	targets = floor(targets)
 
 	statsLabel.text = "Round length: {roundlength} secs\nTargets: {targets}\nShooting Cooldown: {cooldownspeed} secs\nScore Per Target: {spt}\nShop Tax: {t}% {tfrozen}\nUpgrades: {u}\nRainbow Chance: 1/{rc}\nPress 'E' to exit shop.".format({
 		"roundlength": formatcommas(roundlength),
@@ -268,11 +321,14 @@ func entershop(): # called upon enter shop
 	
 	for up in ownedUpgrades:
 		if up.to_lower().begins_with('interest'):
-			print('adding $', money * 0.15)
-			
-			money += (money * 0.15)
+			print('interest: adding $', money * 0.125)
+			money += snappedf((money * 0.125), 0.5)
 			
 			playsound('res://sounds/coin.wav', randf_range(0.9, 1.2), randf_range(-1.0, -0.25))
+
+	updateStats()
+
+	print(ownedUpgrades)
 
 func calcTax():
 	if not 'Cheapskate (Freeze shop tax)' in ownedUpgrades:
@@ -359,6 +415,7 @@ func newgame() -> void:
 	money = 0.0
 	scorePerTarget = 0
 	baseSPT = 0
+	tax = 1.0
 
 	ownedUpgrades.clear()
 

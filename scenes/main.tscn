@@ -548,7 +548,7 @@ defaultvolume = -2.0
 stream = SubResource("AudioStreamSynchronized_dgi5k")
 
 [node name="loop" type="Timer" parent="musicmanager"]
-wait_time = 65.04
+wait_time = 65.5
 autostart = true
 
 [connection signal="body_entered" from="targetBall/hitarea" to="targetBall" method="_on_hitarea_body_entered"]

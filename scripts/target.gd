@@ -38,7 +38,8 @@ func spawn(clones):
 				var c = self.duplicate()
 				c.isMain = false
 				c.name = 'targetClone' + str(i)
-				c.rng.seed = rng.seed + (i * 17) * rng.randi_range(6, 10)
+				c.rng.seed = floor(rng.seed + (i * 17) * rng.randi_range(6, 10) / rng.randi_range(1, 10))
+				rng.seed += c.rng.randi_range(1, 4)
 				self.get_parent().add_child(c)
 				c.hit(false, false, false)
 		else:
@@ -70,7 +71,7 @@ func hit(addscore := true, dopart := true, dosound := true):
 			Globals.playsound('res://sounds/rainbow.wav', rng.randf_range(0.8, 1.2), rng.randf_range(-0.5, 0.25))
 			
 		if addscore:
-			Globals.score += Globals.scorePerTarget * 35
+			Globals.score += Globals.scorePerTarget * 10
 		
 	ui.updateLabels()
 		

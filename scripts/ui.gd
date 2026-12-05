@@ -64,6 +64,7 @@ func _process(delta: float) -> void:
 		Globals.money *= -1
 	
 	if timerBar.value > 0 and not Globals.LEAVINGGAME:
+		Globals.tax = 1.0
 		timerBar.value -= (100.0 / Globals.roundlength) * delta
 		
 		if timerBar.value <= 15 and not triggeredyet:
@@ -285,12 +286,13 @@ func _on_quit_pressed() -> void: # really stupid way of doing it
 
 		get_tree().paused = true 
 
-		# reset things here in case globals fails
+		# reset things here in case globals fails (which it will ong pls stop)
 		Globals.quota = 3.0
 		Globals.round = 1
 		Globals.money = 0
 		Globals.scorePerTarget = 0
 		Globals.ownedUpgrades.clear()
+		Globals.tax = 1.0
 		
 		music.tapestop(1.5)
 		

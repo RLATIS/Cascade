@@ -34,6 +34,8 @@ func _ready() -> void:
 	music.volume_db = defaultvolume
 	if not Globals.LEAVINGGAME:
 		restart(1.33)
+		
+	$loop.start() # timer
 	
 	if randf() <= 0.5:
 		setTrackVolume(4, 0.0)

@@ -22,15 +22,21 @@ func _ready() -> void:
 	self.modulate = Color('ffffff00')
 	$ballSprite.modulate = Globals.ballcolour
 	
+	var pcoltween = create_tween()
+	var targetcol
+	$path.default_color = Color('ffffff00')
+	
 	if Globals.ballcolour != Color.WHITE:
-		$path.default_color = Color(Color(Globals.ballcolour).to_html(false) + '13') # some magic to make path cool yay
+		targetcol = Color(Globals.ballcolour, 0.075)
 	else:
-		$path.default_color = Color(Color(Globals.ballcolour).to_html(false) + '43') # less transparent
+		targetcol = Color(Globals.ballcolour, 0.263)
 	
-	var tween = create_tween()
-	tween.tween_property(self, "modulate", Color('ffffff'), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	pcoltween.tween_property($path, 'default_color', targetcol, 2.0) # stupid american english just be normal
 	
-	await tween.finished
+	var fadeintween = create_tween()
+	fadeintween.tween_property(self, "modulate", Color('ffffff'), 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	
+	await fadeintween.finished
 	
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and not event.relative.is_zero_approx(): # wow look its not controller
